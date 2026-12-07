@@ -1,0 +1,9 @@
+# Admin login and runtime files: never commit
+storage/admin.json
+storage/content.lock
+storage/*.tmp
+
+# Static build output (made by scripts/build-static.sh)
+_site/
+
+.DS_Store
