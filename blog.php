@@ -1,46 +1,66 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/admin/bootstrap.php';
+require __DIR__ . '/partials/site.php';
 
 $post = null;
-$loadError = '';
-try {
-    $content = read_site_content();
-    foreach ($content['posts'] as $candidate) {
-        if (($candidate['id'] ?? '') === (string)($_GET['id'] ?? '') && !empty($candidate['published'])) {
-            $post = $candidate;
-            break;
-        }
+foreach (site_content()['posts'] ?? [] as $candidate) {
+    if (($candidate['id'] ?? '') === (string)($_GET['id'] ?? '') && !empty($candidate['published'])) {
+        $post = $candidate;
+        break;
     }
-} catch (Throwable $error) {
-    error_log($error->getMessage());
-    $loadError = 'Blog content is temporarily unavailable.';
 }
-if ($post === null && $loadError === '') {
+if ($post === null) {
     http_response_code(404);
 }
-$escape = static function ($value): string {
-    return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-};
+
+// Each block of the body is separated by a blank line. A block whose first line is
+// short and has more lines after it is a section heading followed by its text.
+function article_blocks(string $body): array
+{
+    $blocks = [];
+    foreach (preg_split('/\n\s*\n/', trim(str_replace("\r", '', $body))) as $chunk) {
+        $lines = array_values(array_filter(array_map('trim', explode("\n", $chunk)), 'strlen'));
+        if (!$lines) {
+            continue;
+        }
+        if (count($lines) > 1 && strlen($lines[0]) <= 110 && !preg_match('/[.!?]$/', $lines[0])) {
+            $blocks[] = ['h', preg_replace('/^\d+\.\s*/', '', array_shift($lines))];
+        }
+        foreach ($lines as $line) {
+            $blocks[] = ['p', $line];
+        }
+    }
+    return $blocks;
+}
+
+page_head([
+    'title' => $post ? $post['title'] . ' | JARAA Blog' : 'Article not found | JARAA Blog',
+    'description' => $post['excerpt'] ?? 'Manufacturing insights from JARAA Global Engineering.',
+    'path' => '/blog.php?id=' . rawurlencode((string)($post['id'] ?? '')),
+    'image' => (!empty($post['image']) && !preg_match('~^https?://~', $post['image'])) ? $post['image'] : 'assets/img/og-image.jpg',
+]);
+site_header('Resources');
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= $post ? $escape($post['title']) . ' | JARAA Blog' : 'JARAA Blog' ?></title>
-<meta name="description" content="<?= $post ? $escape($post['excerpt'] ?? '') : 'JARAA manufacturing insights' ?>">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eef5f9;color:#132536;font:16px/1.7 "Segoe UI",Arial,sans-serif}.wrap{width:min(900px,92%);margin:38px auto}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand img{width:75px;height:auto}.brand a{color:#1981c3;font-weight:800;text-decoration:none}.article{overflow:hidden;border:1px solid #dce6ed;border-radius:16px;background:#fff;box-shadow:0 20px 55px #10283c12}.article>img{display:block;width:100%;max-height:430px;object-fit:cover}.body{padding:32px clamp(22px,6vw,60px) 48px}.tag{color:#1981c3;font-weight:800;text-transform:uppercase;letter-spacing:.15em;font-size:12px}.date{color:#617181;font-size:13px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.03em}.copy{white-space:pre-wrap;color:#405466}.error{padding:20px;border-radius:8px;background:#fff0ee;color:#a93226}
-</style>
-</head>
-<body><main class="wrap"><div class="brand"><a href="index.html#blog">← Back to JARAA</a><a href="careers.php">Careers</a></div>
-<?php if ($loadError !== ''): ?><p class="error"><?= $escape($loadError) ?></p>
-<?php elseif (!$post): ?><p class="error">This blog article could not be found.</p>
-<?php else: ?>
-<article class="article">
-<?php if (!empty($post['image'])): ?><img src="<?= $escape($post['image']) ?>" alt="<?= $escape($post['title']) ?>"><?php endif; ?>
-<div class="body"><div class="tag">JARAA Blog</div><p class="date"><time datetime="<?= $escape($post['date']) ?>"><?= $escape(date('j M Y', strtotime($post['date']))) ?></time></p>
-<h1><?= $escape($post['title']) ?></h1><p class="copy"><?= $escape($post['body']) ?></p></div>
-</article>
-<?php endif; ?>
-</main></body></html>
+<div class="wrap">
+ <article class="article">
+  <p class="breadcrumb" style="color:var(--muted)"><a href="./">Home</a> / <a href="./#blog">Blog</a></p>
+  <?php if (!$post): ?>
+   <h1>We couldn’t find that article</h1>
+   <p>It may have been moved or unpublished. <a href="./#blog">See all articles</a>.</p>
+  <?php else: ?>
+   <h1><?= e($post['title']) ?></h1>
+   <p class="article-meta"><time datetime="<?= e($post['date'] ?? '') ?>"><?= e(!empty($post['date']) ? date('j F Y', strtotime((string)$post['date'])) : '') ?></time> · JARAA Global Engineering</p>
+   <?php if (!empty($post['image'])): ?><div class="article-cover"><img src="<?= e($post['image']) ?>" alt=""></div><?php endif; ?>
+   <?php foreach (article_blocks((string)($post['body'] ?? '')) as [$type, $text]): ?>
+    <?php if ($type === 'h'): ?><h2><?= e($text) ?></h2><?php else: ?><p><?= e($text) ?></p><?php endif; ?>
+   <?php endforeach; ?>
+  <?php endif; ?>
+ </article>
+</div>
+<section class="cta-band">
+ <div class="wrap">
+  <div><h2>Need castings machined to drawing?</h2><p>Send your drawing and quantities for a quote.</p></div>
+  <a class="btn btn-primary" href="./#contact">Request a quote</a>
+ </div>
+</section>
+<?php site_footer(); ?>

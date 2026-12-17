@@ -7,3 +7,6 @@ storage/*.tmp
 _site/
 
 .DS_Store
+
+# Website enquiries and uploaded drawings: private, never commit
+storage/enquiries/

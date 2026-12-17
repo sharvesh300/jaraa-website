@@ -6,6 +6,12 @@
       "runtimeExecutable": "/opt/homebrew/bin/php",
       "runtimeArgs": ["-S", "localhost:8000"],
       "port": 8000
+    },
+    {
+      "name": "jaraa-static",
+      "runtimeExecutable": "/usr/bin/python3",
+      "runtimeArgs": ["-m", "http.server", "8001", "--directory", "_site"],
+      "port": 8001
     }
   ]
 }

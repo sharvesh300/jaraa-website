@@ -184,7 +184,7 @@ admin_session();
    image.src = postPreviewObjectUrl;
    image.hidden = false;
   } else if (editingPostImage) {
-   image.src = editingPostImage.indexOf('uploads/') === 0 ? '../' + editingPostImage : editingPostImage;
+   image.src = /^(uploads|assets)\//.test(editingPostImage) ? '../' + editingPostImage : editingPostImage;
    image.hidden = false;
   } else {
    image.removeAttribute('src');
