@@ -54,6 +54,67 @@ if ($method === 'POST') {
         admin_json_response(['ok' => true]);
     }
 
+    if ($action === 'change_credentials') {
+        $adminPath = JARAA_STORAGE . '/admin.json';
+        $adminRaw = is_file($adminPath) ? file_get_contents($adminPath) : false;
+        $admin = $adminRaw === false ? null : json_decode($adminRaw, true);
+        if (!is_array($admin) || !isset($admin['username'], $admin['passwordHash'])) {
+            admin_json_response(['error' => 'The admin account could not be verified.'], 500);
+        }
+
+        $currentUsername = (string)$admin['username'];
+        $currentPassword = (string)($data['currentPassword'] ?? '');
+        $newUsername = trim((string)($data['newUsername'] ?? ''));
+        $newPassword = (string)($data['newPassword'] ?? '');
+        $confirmation = (string)($data['confirmation'] ?? '');
+        if (!hash_equals($currentUsername, (string)$_SESSION['admin_user'])) {
+            admin_json_response(['error' => 'Your admin session is no longer valid. Sign in again.'], 401);
+        }
+        if (!password_verify($currentPassword, (string)$admin['passwordHash'])) {
+            admin_json_response(['error' => 'The current password is incorrect.'], 401);
+        }
+        if ($newUsername !== '' && !preg_match('/^[a-zA-Z0-9._-]{3,40}$/', $newUsername)) {
+            admin_json_response(['error' => 'Username must be 3-40 characters and use letters, numbers, dots, underscores, or hyphens.'], 422);
+        }
+        if ($newPassword !== '' && (strlen($newPassword) < 12 || strlen($newPassword) > 72)) {
+            admin_json_response(['error' => 'The new password must be between 12 and 72 bytes.'], 422);
+        }
+        if ($newPassword !== '' && !hash_equals($newPassword, $confirmation)) {
+            admin_json_response(['error' => 'The password confirmation does not match.'], 422);
+        }
+        if ($newPassword === '' && $confirmation !== '') {
+            admin_json_response(['error' => 'Enter a new password before confirming it.'], 422);
+        }
+
+        $usernameChanged = $newUsername !== '' && !hash_equals($currentUsername, $newUsername);
+        $passwordChanged = $newPassword !== '' && !password_verify($newPassword, (string)$admin['passwordHash']);
+        if (!$usernameChanged && !$passwordChanged) {
+            admin_json_response(['error' => 'Enter a different username or a new password.'], 422);
+        }
+
+        if ($usernameChanged) {
+            $admin['username'] = $newUsername;
+        }
+        if ($passwordChanged) {
+            $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+            if (!is_string($newPasswordHash)) {
+                admin_json_response(['error' => 'Could not hash the new password.'], 500);
+            }
+            $admin['passwordHash'] = $newPasswordHash;
+        }
+
+        $adminJson = json_encode($admin, JSON_PRETTY_PRINT);
+        if ($adminJson === false || file_put_contents($adminPath, $adminJson, LOCK_EX) !== strlen($adminJson)) {
+            error_log('Unable to update admin credentials in local storage.');
+            admin_json_response(['error' => 'Unable to save admin account changes.'], 500);
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['admin_user'] = (string)$admin['username'];
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+        admin_json_response(['ok' => true, 'csrf' => $_SESSION['csrf']]);
+    }
+
     $lock = fopen(JARAA_STORAGE . '/content.lock', 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) {
         admin_json_response(['error' => 'Unable to lock local content storage.'], 500);
@@ -204,6 +265,13 @@ if ($method === 'POST') {
             $content['jobs'] = array_values(array_filter($content['jobs'], static fn($item): bool => ($item['id'] ?? '') !== $id));
             if (count($content['jobs']) === $before) {
                 admin_json_response(['error' => 'That job vacancy no longer exists.'], 404);
+            }
+        } elseif ($action === 'delete_enquiry') {
+            $id = clean_text($data['id'] ?? null, 40, 'Enquiry');
+            $before = count($content['enquiries']);
+            $content['enquiries'] = array_values(array_filter($content['enquiries'], static fn($item): bool => ($item['id'] ?? '') !== $id));
+            if (count($content['enquiries']) === $before) {
+                admin_json_response(['error' => 'That enquiry no longer exists.'], 404);
             }
         } else {
             admin_json_response(['error' => 'Unknown admin action.'], 400);

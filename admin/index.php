@@ -27,9 +27,9 @@ admin_session();
 .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 15px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;font-weight:850;transition:.2s}.button:hover{filter:brightness(.94);transform:translateY(-1px)}.button.secondary{border:1px solid var(--line);background:#fff;color:#29465a}.button.danger{min-height:34px;padding:7px 11px;background:#fff1ef;color:#a33b2c}.button.small{min-height:34px;padding:7px 11px}.button.ghost{background:transparent;color:#426071}
 .card{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 9px 32px #10283c08}.panel{display:none}.panel.active{display:block}.panel>h2{margin:0 0 5px;font-size:19px}.muted{color:var(--muted)}.panel-intro{margin:0 0 22px;color:var(--muted);font-size:13px}.notice{display:none;margin:0 0 18px;padding:12px 15px;border:1px solid #bfe9d2;border-radius:9px;background:#edfaf2;color:#17633b;font-size:13px;font-weight:700}.notice.error{border-color:#f2cbc6;background:#fff1ef;color:#a93226}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;margin:0 0 7px;color:#385267;font-size:12px;font-weight:850}.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #d7e0e7;border-radius:8px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus,.toolbar input:focus,.toolbar select:focus{border-color:#62a8cc;box-shadow:0 0 0 3px #147db51a}.field textarea{min-height:160px;resize:vertical}.field input[type=file]{padding:8px}.check{display:flex!important;align-items:center;gap:9px}.check input{width:16px!important;min-height:0!important}.helper{margin:6px 0 0;color:var(--muted);font-size:11px}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.metric{position:relative;overflow:hidden;padding:20px;border:1px solid var(--line);border-radius:13px;background:#fff}.metric:after{position:absolute;right:-16px;bottom:-38px;width:100px;height:100px;border-radius:50%;background:#e9f4f9;content:""}.metric-icon{display:grid;place-items:center;width:35px;height:35px;margin-bottom:20px;border-radius:10px;background:#eaf5fa;color:var(--blue);font-size:16px}.metric strong{display:block;font-size:30px;line-height:1;letter-spacing:-.04em}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}.metric{position:relative;overflow:hidden;padding:20px;border:1px solid var(--line);border-radius:13px;background:#fff}.metric:after{position:absolute;right:-16px;bottom:-38px;width:100px;height:100px;border-radius:50%;background:#e9f4f9;content:""}.metric-icon{display:grid;place-items:center;width:35px;height:35px;margin-bottom:20px;border-radius:10px;background:#eaf5fa;color:var(--blue);font-size:16px}.metric strong{display:block;font-size:30px;line-height:1;letter-spacing:-.04em}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em}
 .dashboard-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.dashboard-card h2{margin:0;font-size:16px}.dashboard-card>p{margin:5px 0 17px;color:var(--muted);font-size:12px}.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-action{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left}.quick-action:hover{border-color:#9fc8dd;background:#f8fcfe}.quick-action b{display:block;font-size:12px}.quick-action small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.quick-action i{font-style:normal;font-size:19px}
-.toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 0}.toolbar input{max-width:360px}.toolbar select{width:auto;min-width:150px}.list,.items{display:grid;gap:10px;margin-top:16px}.items{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.item{overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#fff}.item img{display:block;width:100%;height:155px;object-fit:cover;background:#eef4f7}.item-copy{padding:12px}.item-copy strong{display:block;margin-bottom:8px}.item-copy p{margin:5px 0;color:var(--muted);font-size:12px;white-space:pre-wrap}.item-copy .button{margin-top:8px}.list-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.list-row p{margin:5px 0 0;color:var(--muted);font-size:12px}.list-row[hidden],.item[hidden]{display:none}
+.toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 0}.toolbar input{max-width:360px}.toolbar select{width:auto;min-width:150px}.list,.items{display:grid;gap:10px;margin-top:16px}.items{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.item{overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#fff}.item img{display:block;width:100%;height:155px;object-fit:cover;background:#eef4f7}.item-copy{padding:12px}.item-copy strong{display:block;margin-bottom:8px}.item-copy p{margin:5px 0;color:var(--muted);font-size:12px;white-space:pre-wrap}.item-copy .button{margin-top:8px}.list-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.list-row p{margin:5px 0 0;color:var(--muted);font-size:12px}.enquiry-row p{white-space:pre-wrap;overflow-wrap:anywhere}.list-row[hidden],.item[hidden]{display:none}
 .editor-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);align-items:start;gap:18px;margin-top:20px}.editor-grid form{min-width:0}.preview{position:sticky;top:22px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}.preview-label{padding:12px 15px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.13em}.preview img{display:block;width:100%;height:160px;object-fit:cover;background:#eef4f7}.preview-body{padding:17px}.preview time{color:var(--blue);font-size:10px;font-weight:900;text-transform:uppercase}.preview h3{margin:8px 0;font-size:18px;line-height:1.3}.preview p{color:#637687;font-size:12px;white-space:pre-wrap}.preview-placeholder{display:none}
 .upload-preview{display:none;width:100%;max-width:260px;max-height:180px;margin-top:12px;border-radius:9px;object-fit:cover}.empty-state{grid-column:1/-1;padding:24px;border:1px dashed #d3dfe7;border-radius:10px;color:var(--muted);font-size:13px;text-align:center}.recent-list{display:grid;gap:9px}.recent-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.recent-row:last-child{border-bottom:0}.recent-row span{color:var(--muted)}
 @media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.preview{position:static}}
@@ -59,6 +59,8 @@ admin_session();
     <button type="button" data-tab="gallery"><span class="nav-icon">▧</span>Project gallery</button>
     <button type="button" data-tab="blogs"><span class="nav-icon">▤</span>Blog articles</button>
     <button type="button" data-tab="jobs"><span class="nav-icon">✳</span>Careers &amp; jobs</button>
+    <button type="button" data-tab="enquiries"><span class="nav-icon">✉</span>Enquiries</button>
+    <button type="button" data-tab="account"><span class="nav-icon">◉</span>Account</button>
    </nav>
    <div class="sidebar-bottom"><div class="storage-status"><i></i>LOCAL STORAGE CONNECTED</div><div class="side-links"><a href="../careers.php" target="_blank" rel="noopener">Open public Careers ↗</a><a href="../" target="_blank" rel="noopener">Open public website ↗</a></div></div>
   </aside>
@@ -72,6 +74,7 @@ admin_session();
      <article class="metric"><span class="metric-icon">▧</span><strong id="metricGallery">0</strong><span>GALLERY PHOTOS</span></article>
      <article class="metric"><span class="metric-icon">✳</span><strong id="metricJobs">0</strong><span>OPEN VACANCIES</span></article>
      <article class="metric"><span class="metric-icon">◉</span><strong id="metricDrafts">0</strong><span>UNPUBLISHED DRAFTS</span></article>
+     <article class="metric"><span class="metric-icon">✉</span><strong id="metricEnquiries">0</strong><span>ENQUIRIES</span></article>
     </div>
     <div class="dashboard-grid">
      <section class="card dashboard-card"><h2>Quick actions</h2><p>Jump directly into the next update.</p>
@@ -83,6 +86,7 @@ admin_session();
       </div>
      </section>
      <section class="card dashboard-card"><h2>Recent updates</h2><p>Your latest articles and vacancies.</p><div class="recent-list" id="recentList"></div></section>
+     <section class="card dashboard-card"><h2>Recent enquiries</h2><p>Latest messages from the website contact form.</p><div class="recent-list" id="recentEnquiries"></div><button class="button secondary" type="button" data-go="enquiries">View all enquiries</button></section>
     </div>
    </section>
 
@@ -127,6 +131,18 @@ admin_session();
     </div><div class="form-actions"><button class="button" type="submit">Save vacancy</button><button class="button secondary" type="button" id="resetJob">New vacancy</button><a class="button ghost" href="../careers.php" target="_blank" rel="noopener">Preview Careers ↗</a></div></form>
     <div class="toolbar"><input id="jobSearch" type="search" placeholder="Search job title or location…" aria-label="Search vacancies"><select id="jobStatus" aria-label="Filter vacancy status"><option value="all">All vacancies</option><option value="active">Open</option><option value="closed">Paused</option></select></div><div id="jobItems" class="list"></div>
    </section>
+
+   <section class="panel card" id="tab-enquiries"><h2>Website enquiries</h2><p class="panel-intro">Contact form submissions are saved here, newest first.</p><div class="list" id="enquiryItems"></div></section>
+
+   <section class="panel card" id="tab-account"><h2>Admin account</h2><p class="panel-intro">Verify your current password, then update your username, password, or both. Leave fields blank to keep them unchanged.</p>
+    <form id="accountForm"><div class="fields">
+     <div class="field full"><label for="accountCurrentPassword">Current password</label><input id="accountCurrentPassword" name="currentPassword" type="password" required autocomplete="current-password"></div>
+     <div class="field"><label for="accountNewUsername">New username</label><input id="accountNewUsername" name="newUsername" minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" autocomplete="username"><p class="helper">3-40 letters, numbers, dots, underscores, or hyphens.</p></div>
+     <div class="field"><label for="accountNewPassword">New password</label><input id="accountNewPassword" name="newPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password"><p class="helper">Leave blank to keep the current password. New passwords must be 12-72 bytes.</p></div>
+     <div class="field full"><label for="accountPasswordConfirmation">Confirm new password</label><input id="accountPasswordConfirmation" name="confirmation" type="password" minlength="12" maxlength="72" autocomplete="new-password"></div>
+    </div><div class="form-actions"><button class="button" type="submit">Update account</button></div></form>
+   </section>
+
   </div>
  </div>
 </section>
@@ -184,7 +200,7 @@ admin_session();
    image.src = postPreviewObjectUrl;
    image.hidden = false;
   } else if (editingPostImage) {
-   image.src = /^(uploads|assets)\//.test(editingPostImage) ? '../' + editingPostImage : editingPostImage;
+   image.src = editingPostImage.indexOf('uploads/') === 0 ? '../' + editingPostImage : editingPostImage;
    image.hidden = false;
   } else {
    image.removeAttribute('src');
@@ -228,11 +244,12 @@ admin_session();
  function render() {
   const settings = content.settings || {};
   ['company', 'phone', 'email', 'address'].forEach(key => { $('#' + key).value = settings[key] || ''; });
-  const postsData = content.posts || [], galleryData = content.gallery || [], jobsData = content.jobs || [];
+  const postsData = content.posts || [], galleryData = content.gallery || [], jobsData = content.jobs || [], enquiriesData = content.enquiries || [];
   $('#metricPosts').textContent = postsData.length;
   $('#metricGallery').textContent = galleryData.length;
   $('#metricJobs').textContent = jobsData.filter(job => job.active).length;
   $('#metricDrafts').textContent = postsData.filter(post => !post.published).length;
+  $('#metricEnquiries').textContent = enquiriesData.length;
   const recent = [
    ...postsData.map(post => ({ title: post.title, type: post.published ? 'Blog · Published' : 'Blog · Draft', date: post.date || '' })),
    ...jobsData.map(job => ({ title: job.title, type: job.active ? 'Vacancy · Open' : 'Vacancy · Paused', date: '' }))
@@ -245,6 +262,36 @@ admin_session();
    row.append(element('b', item.title), element('span', item.date ? item.type + ' · ' + item.date : item.type));
    recentList.append(row);
   });
+
+  const appendEnquiry = (parent, enquiry, detailed) => {
+   const row = element('article', undefined, 'list-row enquiry-row');
+   const details = element('div');
+   details.style.flex = '1';
+   details.append(element('strong', enquiry.name || 'Website enquiry'));
+   const summary = [enquiry.service, enquiry.phone].filter(Boolean).join(' · ');
+   if (summary) details.append(element('p', summary));
+   if (detailed && enquiry.message) details.append(element('p', enquiry.message));
+   const submitted = new Date(enquiry.createdAt || '');
+   if (!Number.isNaN(submitted.getTime())) details.append(element('small', submitted.toLocaleString()));
+   row.append(details);
+   const telephone = String(enquiry.phone || '').replace(/[^\d+]/g, '');
+   if (telephone) {
+    const call = element('a', 'Call', 'button secondary small');
+    call.href = 'tel:' + telephone;
+    row.append(call);
+   }
+   if (detailed) addDeleteButton(row, 'Delete', 'delete_enquiry', enquiry.id);
+   parent.append(row);
+  };
+  const recentEnquiries = $('#recentEnquiries');
+  recentEnquiries.replaceChildren();
+  if (!enquiriesData.length) recentEnquiries.append(element('p', 'Website enquiries will appear here.', 'empty-state'));
+  enquiriesData.slice(0, 3).forEach(enquiry => appendEnquiry(recentEnquiries, enquiry, false));
+
+  const enquiryItems = $('#enquiryItems');
+  enquiryItems.replaceChildren();
+  if (!enquiriesData.length) enquiryItems.append(element('p', 'No website enquiries have been received yet.', 'empty-state'));
+  enquiriesData.forEach(enquiry => appendEnquiry(enquiryItems, enquiry, true));
 
   const gallery = $('#galleryItems');
   gallery.replaceChildren();
@@ -311,7 +358,9 @@ admin_session();
   contacts: ['Contact details', 'Keep your company contact information accurate.'],
   gallery: ['Project gallery', 'Manage photos shown on your public website.'],
   blogs: ['Blog articles', 'Create, preview, and publish company articles.'],
-  jobs: ['Careers & jobs', 'Manage public job vacancies and applications.']
+  jobs: ['Careers & jobs', 'Manage public job vacancies and applications.'],
+  enquiries: ['Enquiries', 'Review messages sent through the public website form.'],
+  account: ['Admin account', 'Update your admin username and password.']
  };
  function activateTab(name) {
   document.querySelectorAll('[data-tab]').forEach(tab => tab.classList.toggle('active', tab.dataset.tab === name));
@@ -419,6 +468,16 @@ admin_session();
    const values = Object.fromEntries(form.entries());
    values.active = form.get('active') ? '1' : '0';
    await request('save_job', values); event.currentTarget.reset(); await getContent(); notice('Vacancy saved.');
+  } catch (error) { notice(error.message, true); }
+ });
+ $('#accountForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+   const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+   const result = await request('change_credentials', values);
+   csrf = result.csrf;
+   event.currentTarget.reset();
+   notice('Admin account updated.');
   } catch (error) { notice(error.message, true); }
  });
  $('#resetPost').addEventListener('click', resetPostForm);

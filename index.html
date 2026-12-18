@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JARAA Machine Shop — precision machining, die casting and fabrication solutions.">
+<link rel="icon" type="image/png" href="jaraa-global.png">
+<link rel="shortcut icon" type="image/png" href="jaraa-global.png">
+<title>JARAA Machine Shop | Machining • Die Casting • Fabrication</title>
+<style>
+:root{--blue:#1981c3;--blue2:#35a8f0;--orange:#ea7926;--orange2:#ff9a4a;--ink:#132536;--deep:#07131f;--muted:#617181;--pale:#eef6fb;--line:#dce6ed;--glass:rgba(255,255,255,.07);--glassb:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Inter,Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+::selection{background:var(--orange);color:#fff}
+
+/* progress + cursor glow */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue2),var(--orange));z-index:100}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(234,121,38,.10),transparent 65%);mix-blend-mode:multiply;opacity:0;transition:opacity .4s}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;background:transparent}
+header.scrolled{background:rgba(7,19,31,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--glassb)}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:.35s}
+header.scrolled .nav{height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em;color:#fff}
+.brand img{height:68px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(234,121,38,.35))}
+.brand span{font-size:20px}.brand small{display:block;color:#9fb7c8;font-size:9px;letter-spacing:.26em;font-weight:700;margin-top:-5px}
+nav{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700;color:#d6e6f1;letter-spacing:.05em}
+nav a{position:relative;padding:6px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}nav a:hover{color:#fff}nav a:hover:after,nav a.active:after{width:100%}
+.btn,.nav-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:6px;background:linear-gradient(135deg,var(--orange),#f58d3f);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;box-shadow:0 10px 30px rgba(234,121,38,.4);transition:.3s;overflow:hidden;border:0;cursor:pointer}
+.btn:before,.nav-cta:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:.6s}
+.btn:hover:before,.nav-cta:hover:before{left:150%}.btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(234,121,38,.55)}
+.nav-cta{padding:11px 20px}
+.btn.secondary{background:var(--glass);border:1px solid var(--glassb);box-shadow:none;backdrop-filter:blur(8px)}
+.menu{display:none;background:none;border:0;font-size:28px;color:#fff;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#07131f;color:#fff;padding:130px 0 90px;isolation:isolate}
+#bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:-4;filter:none}
+.fallback-bg{display:none}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.12) rotate(4deg)}}
+.scan{display:none}
+@keyframes scan{to{background-position:0 400px}}
+.gridfloor{display:none}
+@keyframes grid{to{background-position:0 60px}}
+#hero3d{display:none}
+.vignette{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.12) 100%),linear-gradient(to top,rgba(0,0,0,.55),transparent 35%)}
+.hero-copy{max-width:640px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange2);font-weight:800;padding:8px 14px;border:1px solid rgba(255,154,74,.35);border-radius:40px;background:rgba(234,121,38,.08)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.5}}
+.hero h1{font-size:clamp(42px,6.2vw,82px);line-height:1.02;margin:24px 0 24px;letter-spacing:-.04em;font-weight:900}
+.hero h1 .l{display:block;overflow:hidden}.hero h1 .l span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s}.hero h1 .l:nth-child(3) span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.grad{background:linear-gradient(100deg,var(--orange),var(--orange2) 40%,#ffd0a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:540px;color:#c9dceb;font-size:17.5px;margin:0 0 34px;opacity:0;animation:fade 1s .5s forwards}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1s .7s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-chips{position:absolute;right:4%;bottom:90px;display:flex;flex-direction:column;gap:12px;z-index:2}
+.chip{padding:12px 18px;border-radius:10px;background:var(--glass);border:1px solid var(--glassb);backdrop-filter:blur(14px);font-size:12px;font-weight:800;letter-spacing:.06em;display:flex;gap:10px;align-items:center;animation:float 5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-1.6s;margin-right:34px}.chip:nth-child(3){animation-delay:-3s}
+.chip b{color:var(--orange2)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:40px;border:2px solid #ffffff66;border-radius:14px}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--orange);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+.motion-toggle{position:absolute;left:4%;bottom:26px;background:var(--glass);border:1px solid var(--glassb);color:#d6e6f1;padding:8px 14px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px)}
+
+/* marquee */
+.marquee{background:linear-gradient(90deg,var(--blue),#0f5f94);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;border-top:3px solid var(--orange)}
+.track{display:inline-block;animation:mq 32s linear infinite;font-weight:900;letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.track span{margin:0 26px}.track em{font-style:normal;color:var(--orange2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:104px 0;position:relative}
+.section-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.kicker{color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:.2em;font-size:11.5px}
+.section-head h2{font-size:clamp(30px,4.2vw,50px);line-height:1.12;margin:14px 0;letter-spacing:-.035em}
+.section-head p{color:var(--muted);margin:0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{background:var(--deep);color:#fff;padding:60px 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{text-align:center;padding:10px;border-right:1px solid var(--glassb)}.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(40px,5vw,62px);font-weight:900;letter-spacing:-.04em;background:linear-gradient(135deg,#fff,var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9fb7c8;font-weight:800}
+
+/* services 3D tilt */
+#services{background:linear-gradient(#fff,var(--pale))}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;perspective:1200px}
+.service{--rx:0deg;--ry:0deg;position:relative;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px rgba(16,40,60,.08);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s;overflow:hidden}
+.service:hover{box-shadow:0 30px 70px rgba(16,40,60,.2)}
+.service:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(234,121,38,.14),transparent 55%);opacity:0;transition:.3s;pointer-events:none}.service:hover:before{opacity:1}
+.service-visual{height:220px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#0d2c44,#1981c3);overflow:hidden;isolation:isolate}
+.service:nth-child(2) .service-visual{background:linear-gradient(135deg,#7a3508,#ea7926)}
+.service:nth-child(3) .service-visual{background:linear-gradient(135deg,#0a1e2f,#35566f)}
+.service-visual canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.service-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .55s ease,filter .35s ease}
+.service:hover .service-photo{transform:scale(1.05)}
+.service-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,19,31,.28),transparent 55%)}
+.service-visual span{position:relative;z-index:2;transition:opacity .25s}
+.service-visual canvas.is-ready + span{opacity:0}
+.service-visual small{position:absolute;z-index:3;left:16px;top:14px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.16em;text-shadow:0 2px 8px #07131f}
+.ring{position:absolute;border:2px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 14s linear infinite}.ring.a{width:170px;height:170px}.ring.b{width:110px;height:110px;animation-direction:reverse;border-style:solid;border-color:rgba(255,255,255,.55)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.service-visual span{font-size:62px;color:#fff;transform:translateZ(60px);text-shadow:0 12px 30px rgba(0,0,0,.4)}
+.service-copy{padding:28px;transform:translateZ(30px)}
+.service h3{margin:0 0 10px;font-size:22px}.service p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.more{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.08em;display:inline-flex;gap:8px;transition:.3s}.more:hover{gap:16px;color:var(--orange)}
+
+/* about 3D */
+.about{padding:72px 0;background:var(--deep);color:#fff;overflow:hidden}
+.about:before{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(25,129,195,.35),transparent 70%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative}
+.about-visual{position:relative;height:380px;border-radius:20px;border:1px solid var(--glassb);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.01));backdrop-filter:blur(8px);overflow:hidden}
+#about3d{width:100%;height:100%;display:block}
+.about-visual small{position:absolute;bottom:20px;left:0;right:0;text-align:center;letter-spacing:.3em;font-weight:800;font-size:11px;color:#9fb7c8}
+.corner{position:absolute;width:26px;height:26px;border:2px solid var(--orange)}.c1{top:14px;left:14px;border-right:0;border-bottom:0}.c2{top:14px;right:14px;border-left:0;border-bottom:0}.c3{bottom:14px;left:14px;border-right:0;border-top:0}.c4{bottom:14px;right:14px;border-left:0;border-top:0}
+.about-copy h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.03em}
+.about-copy .kicker{color:var(--orange2)}.about-copy p{margin:0 0 12px;color:#b9cddc;font-size:14px;line-height:1.55}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tick{font-size:12px;font-weight:800;padding:12px;border-radius:10px;background:var(--glass);border:1px solid var(--glassb)}
+.tick strong{display:block;margin-bottom:4px;color:#fff}
+.tick span{display:block;color:#b9cddc;font-size:11.5px;font-weight:500;line-height:1.5}
+.tick:before{content:"✓";color:var(--orange);font-size:17px;margin-right:10px}
+
+/* leadership */
+.leadership{background:linear-gradient(135deg,#eef6fb 0%,#f9fbfd 55%,#edf3f7 100%);overflow:hidden}
+.leadership .section-head{margin-bottom:42px}
+.leadership-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.leader-card{position:relative;height:330px;min-height:330px;border:0;border-radius:16px;cursor:pointer;perspective:1000px;overflow:visible;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.leader-card-inner{position:absolute;inset:0;border:1px solid rgba(25,129,195,.12);border-radius:16px;box-shadow:0 14px 34px rgba(16,40,60,.07);transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.2,1),box-shadow .45s,border-color .45s}
+.leader-card.flipped .leader-card-inner{transform:rotateY(180deg)}
+.leader-card:hover .leader-card-inner{box-shadow:0 24px 54px rgba(16,40,60,.13);border-color:rgba(25,129,195,.28)}
+.leader-card-front,.leader-card-back{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leader-card-front{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 20px 48px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,251,253,.96))}
+.leader-card-front .leader-avatar{flex:0 0 132px;margin:0 0 20px}
+.leader-card-front .leader-role{min-height:22px;height:22px;margin:0 0 4px;padding:0;line-height:22px}
+.leader-card-front h3{width:100%;height:36px;min-height:36px;margin:0;padding:4px 0 0!important;white-space:nowrap}
+.leader-card-back{display:flex;flex-direction:column;justify-content:center;padding:24px 22px;background:radial-gradient(circle at 85% 12%,rgba(53,168,240,.14),transparent 38%),linear-gradient(145deg,#07131f,#123553);color:#fff;transform:rotateY(180deg)}
+.leader-card-back .leader-role{color:#ffb77f!important}
+.leader-card-back h3{height:auto;min-height:0;margin:0 0 8px!important;padding:0!important;color:#fff}
+.leader-card-back p{width:100%;margin:0;color:#d1dee7!important;font-size:14px;line-height:1.75;padding:0!important}
+.flip-hint{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:7px;color:#1981c3;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.leader-card-back .flip-hint{color:#ffb77f}
+.leader-card:before{content:"";position:absolute;left:50%;top:-54px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(25,129,195,.10),transparent 68%);transform:translate(-50%,0) scale(.8);opacity:0;transition:.65s cubic-bezier(.2,.8,.2,1)}
+.leader-card:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--blue),var(--orange));transform:scaleX(.18);transform-origin:center;opacity:.7;transition:.55s cubic-bezier(.2,.8,.2,1)}
+.leader-card:hover{transform:translateY(-10px) rotateX(1deg);border-color:rgba(25,129,195,.28);box-shadow:0 24px 54px rgba(16,40,60,.13)}
+.leader-card:hover:before{transform:translate(-50%,0) scale(1.12);opacity:1}
+.leader-card:hover:after{transform:scaleX(.72);opacity:1}
+.leader-avatar{position:relative;z-index:3;width:100px;height:132px;flex:0 0 132px;display:grid;place-items:center;margin:0;border-radius:12px;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;font-size:25px;font-weight:900;letter-spacing:.08em;box-shadow:0 18px 38px rgba(25,129,195,.16);isolation:isolate}
+.leader-avatar img{width:100px;height:132px;max-width:100%;max-height:100%;display:block;object-fit:contain;object-position:center;border-radius:12px;background:#fff}
+.leader-avatar:before{content:"";position:absolute;inset:-9px;border-radius:18px;border:1px solid rgba(25,129,195,.18);border-top-color:var(--orange);border-right-color:rgba(234,121,38,.45);animation:leaderSpin 9s linear infinite}
+.leader-avatar:after{content:"";position:absolute;inset:-15px;border-radius:22px;border:1px solid transparent;border-bottom-color:rgba(25,129,195,.28);animation:leaderSpinReverse 13s linear infinite}
+.leader-card:nth-child(2) .leader-avatar{background:linear-gradient(135deg,#7a3508,var(--orange))}
+.leader-card:nth-child(3) .leader-avatar{background:linear-gradient(135deg,#17384f,var(--blue))}
+.leader-card:nth-child(4) .leader-avatar{background:linear-gradient(135deg,#35566f,#6e97b2)}
+.leader-card h3{position:relative;z-index:5;width:100%;height:56px;min-height:56px;margin:0;padding:12px 4px 0;font-size:20px;line-height:1.25;text-align:center;background:transparent;white-space:nowrap}
+.leader-role{position:relative;z-index:2;display:flex;width:100%;min-height:34px;margin:0;color:var(--blue);font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;text-align:center;align-items:center;justify-content:center}
+.leader-card p{position:relative;z-index:2;width:100%;margin:0;padding-top:10px;color:var(--muted);font-size:13.8px;line-height:1.65;text-align:left}
+.leader-avatar img{position:relative;z-index:2}
+@keyframes leaderSpin{to{transform:rotate(360deg)}}
+@keyframes leaderSpinReverse{to{transform:rotate(-360deg)}}
+@media(max-width:980px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leader-card{height:330px;min-height:330px}}
+@media(max-width:600px){.leadership-grid{grid-template-columns:1fr}.leader-card{height:330px;min-height:330px}}
+
+/* certificates */
+#certificates{background:#f7fafc}
+.certificates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.certificate-card{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 38px rgba(16,40,60,.08);cursor:pointer;transition:.35s}
+.certificate-card:hover{transform:translateY(-8px);box-shadow:0 24px 55px rgba(16,40,60,.16)}
+.certificate-image{display:grid;place-items:center;height:440px;padding:18px;background:linear-gradient(145deg,#edf4f8,#fff)}
+.certificate-card:nth-child(1) .certificate-image{background:linear-gradient(145deg,#edf7fc,#f9fcfe)}
+.certificate-card img{display:block;width:100%;height:100%;object-fit:contain}
+.certificate-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-top:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink)}
+.certificate-card figcaption span:last-child{color:var(--blue);font-size:18px}
+.certificate-card:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+#certificateDialog{width:min(94vw,900px);max-height:92vh;padding:0;border:0;border-radius:14px;background:#fff;box-shadow:0 30px 100px rgba(0,0,0,.5);overflow:hidden}
+#certificateDialog::backdrop{background:rgba(7,19,31,.82);backdrop-filter:blur(8px)}
+.dialog-bar{height:48px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:#07131f}
+.dialog-bar button{width:34px;height:34px;border:0;border-radius:50%;background:var(--glass);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#certificateDialogImage{display:block;width:100%;max-height:calc(92vh - 48px);object-fit:contain;background:#eef3f6}
+@media(max-width:980px){.certificates{grid-template-columns:1fr 1fr}.certificate-card:last-child{grid-column:1/-1}.certificate-card:last-child .certificate-image{height:520px}}
+
+/* associate partners */
+#partners{background:#fff}
+.partners-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.partner-logo{height:125px;display:grid;place-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(16,40,60,.05);transition:.35s}
+.partner-logo:hover{transform:translateY(-6px);border-color:rgba(25,129,195,.35);box-shadow:0 18px 38px rgba(16,40,60,.11)}
+.partner-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(.95)}
+@media(max-width:980px){.partners-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* project gallery */
+#gallery{background:#f7fafc}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery-card{overflow:hidden;margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(16,40,60,.07)}
+.gallery-card{cursor:zoom-in;transition:.35s}
+.gallery-card:hover{transform:translateY(-6px);box-shadow:0 24px 55px rgba(16,40,60,.16)}
+.gallery-card:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.gallery-card img{display:block;width:100%;height:230px;object-fit:cover;background:#edf4f8}
+.gallery-card figcaption{padding:13px 16px;font-size:13px;font-weight:800}
+.gallery-empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:980px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.process:before{content:"";position:absolute;top:44px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange));opacity:.35}
+.step{position:relative;padding:28px 22px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,40,60,.06);transition:.35s}
+.step:hover{transform:translateY(-10px);box-shadow:0 26px 50px rgba(16,40,60,.15);border-color:var(--orange)}
+.step b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;margin-bottom:14px;box-shadow:0 0 0 8px rgba(25,129,195,.12)}
+.step:hover b{background:linear-gradient(135deg,var(--orange),var(--orange2));box-shadow:0 0 0 8px rgba(234,121,38,.18)}
+.step h3{font-size:17px;margin:8px 0}.step p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* blog */
+#blog{background:#eef5f9}
+.blog-grid{max-width:980px;margin:auto;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 22px 55px rgba(16,40,60,.10)}
+.blog-banner{display:block;width:100%;max-height:430px;object-fit:cover}
+.blog-meta{display:flex;align-items:center;gap:10px;padding:0 48px;margin-top:-18px}
+.blog-meta span{padding:8px 14px;border-radius:30px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em}
+.blog-meta time{padding:8px 14px;border-radius:30px;background:#fff;color:var(--muted);font-size:11px;font-weight:800;box-shadow:0 8px 24px rgba(16,40,60,.10)}
+.blog-content{padding:28px 48px 48px}
+.blog-content h2{max-width:760px;margin:12px 0 24px;font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.035em}
+.blog-content h3{margin:34px 0 10px;font-size:21px;color:var(--ink)}
+.blog-content p,.blog-content li{color:#4f6575;font-size:15.5px}
+.blog-content ul{margin:0;padding-left:22px}
+.blog-content li{margin:12px 0}
+.blog-content .intro{padding:20px;border-left:4px solid var(--orange);background:#f7fafc}
+.blog-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.blog-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 36px rgba(16,40,60,.08);transition:.3s}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(16,40,60,.14)}
+.blog-card img{display:block;width:100%;height:210px;object-fit:cover;background:#edf4f8}
+.blog-card-copy{padding:20px}
+.blog-card time{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.blog-card h3{margin:8px 0;font-size:19px;line-height:1.3}
+.blog-card p{color:var(--muted);font-size:13.5px}
+.blog-card a{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.06em}
+@media(max-width:980px){.blog-posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.blog-meta{padding:0 20px}.blog-content{padding:24px 22px 36px}.blog-banner{max-height:250px}}
+
+/* contact */
+.contact{background:radial-gradient(60% 80% at 90% 10%,rgba(25,129,195,.35),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(234,121,38,.2),transparent 60%),#07131f;color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08;margin:16px 0 18px;letter-spacing:-.035em}.contact p{color:#c4d4df}
+.contact-details{display:grid;gap:16px;margin-top:30px}
+.detail{border-left:3px solid var(--orange);padding:6px 0 6px 16px;background:linear-gradient(90deg,rgba(234,121,38,.1),transparent)}
+.detail small{display:block;color:#9fb7c8;font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.detail strong{font-size:15px}.detail a{color:inherit}.detail a:hover{color:var(--orange2)}
+.map-card{margin-top:24px;padding:12px;border:1px solid var(--glassb);border-radius:12px;background:rgba(255,255,255,.05)}
+.map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
+.map-heading strong{font-size:13px;color:#fff}
+.map-heading a{color:var(--orange2);font-size:11px;font-weight:800}
+.map-heading a:hover{color:#fff}
+.map-card iframe{display:block;width:100%;height:230px;border:0;border-radius:8px;background:#eef6fb}
+.contact-form{background:rgba(255,255,255,.96);color:var(--ink);padding:34px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);border-top:4px solid var(--orange)}
+.contact-form h3{margin:0 0 18px;font-size:23px}.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px;color:#405466;letter-spacing:.08em}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px;font:inherit;font-size:14px;background:#fbfdfe;transition:.25s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(25,129,195,.15)}
+.field textarea{min-height:100px;resize:vertical}.contact-form .btn{width:100%}
+
+.site-footer{background:#f6f8fa;color:#284458;padding:22px 0 0;border-top:1px solid #e1e8ed}
+.footer-wrap{width:min(1160px,92%);margin:auto}
+.footer-grid{display:grid;grid-template-columns:1.05fr .95fr 1.05fr 1.45fr;gap:clamp(16px,2.4vw,34px);padding-bottom:18px}
+.footer-about img{display:block;width:62px;height:auto;margin:0 0 7px}
+.footer-about p{max-width:220px;margin:0;color:#5a6e7c;font-size:11.5px;line-height:1.55}
+.footer-column h2{position:relative;font-size:11px;font-weight:800;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;margin:1px 0 9px;padding:0 0 7px;border-bottom:1px solid #e0e7eb;color:#16344a}
+.footer-column h2:after{content:"";position:absolute;left:0;bottom:-1px;width:25px;height:2px;background:var(--blue)}
+.footer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:0;padding:0;list-style:none}
+.footer-list a,.footer-list li{padding:0;border:0;background:none;color:#526777;font-size:11.5px;line-height:1.4}
+.footer-list a{transition:color .2s}
+.footer-list a:hover{color:var(--blue)}
+.footer-contact{display:grid;gap:6px}
+.footer-contact a,.footer-address{display:flex;align-items:flex-start;gap:7px;color:#526777;font-size:11.5px;line-height:1.5}
+.footer-contact svg{width:15px;height:15px;flex:0 0 15px;margin-top:1px;fill:var(--blue)}
+.footer-address{margin:0}
+.social-title{font-size:10px!important;margin:9px 0 5px!important;padding:0!important;border:0!important}
+.social-title:after{display:none}
+.social-links{display:flex;gap:7px}
+.social-link{display:grid;place-items:center;width:24px;height:24px;border:1px solid #d5dfe5;border-radius:50%;background:#fff;color:#294a60;font-size:12px;font-weight:800;line-height:1}
+.social-link:nth-child(2){color:#1877f2}
+.footer-bottom{padding:9px 0;border-top:1px solid #e1e8ed;background:#f0f3f5;color:#687b88;font-size:10.5px}
+.footer-bottom .footer-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-admin-link{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid #cbd7de;border-radius:6px;background:#fff;color:#294a60;font-weight:800;transition:color .2s,border-color .2s}
+.footer-admin-link:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:980px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}}
+@media(max-width:600px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding-bottom:14px}.footer-about,.footer-grid>.footer-column:last-child,.footer-grid>.footer-column:nth-child(3){grid-column:1/-1}.footer-about{display:flex;align-items:center;gap:11px}.footer-about img{width:50px;flex:0 0 50px;margin:0}.footer-about p{max-width:340px}.footer-column h2{font-size:10px;margin-bottom:7px}.footer-list{gap:5px 8px}.footer-list a,.footer-list li{font-size:10.5px}.footer-grid>.footer-column:nth-child(3) .footer-list{grid-template-columns:repeat(3,max-content);gap:5px 16px}.footer-grid>.footer-column:last-child .footer-contact{grid-template-columns:1fr 1fr;gap:5px 12px}.footer-address{grid-column:1/-1}.footer-bottom .footer-wrap{flex-direction:column;gap:3px}}
+#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:10px;border-left:4px solid var(--orange);z-index:200;transition:.5s;font-size:14px;max-width:90%}#toast.show{transform:translate(-50%,0)}
+
+@media(max-width:980px){
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(7,19,31,.96);padding:22px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--glassb)}
+ header.open nav{display:flex}.menu{display:block}.nav-cta{display:none}
+ .about-grid,.contact-grid{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}.process:before{display:none}
+ .hero-chips{display:none}.vignette{background:linear-gradient(rgba(7,19,31,.7),rgba(7,19,31,.7))}.stats-row{grid-template-columns:1fr 1fr}.stat:nth-child(2){border:0}
+}
+@media(max-width:600px){.services,.process,.ticks,.certificates,.partners-grid,.gallery-grid,.blog-posts{grid-template-columns:1fr}.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-logo{height:105px}.certificate-card:last-child{grid-column:auto}.certificate-image,.certificate-card:last-child .certificate-image{height:420px}section{padding:72px 0}.about{padding:50px 0}.about-visual{height:280px}.motion-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="glow"></div><div id="toast"></div>
+
+<header id="hdr"><div class="wrap nav">
+ <a class="brand" href="#home" aria-label="JARAA Machine Shop">
+  <img src="jaraa-global.png" alt="JARAA Machine Shop"></a>
+ <nav id="menu"><a href="#home" class="active">HOME</a><a href="#services">OUR SERVICES</a><a href="#about">ABOUT US</a><a href="industries.html">INDUSTRIES</a><a href="#gallery">GALLERY</a><a href="#certificates">CERTIFICATES</a><a href="#blog">BLOG</a><a href="profiles.php">PROFILES</a><a href="careers.php">CAREERS</a><a href="#contact">CONTACT</a></nav>
+ <a class="nav-cta" href="#contact">GET A QUOTE →</a>
+ <button class="menu" type="button" aria-label="Open navigation menu" aria-controls="menu" aria-expanded="false" id="menuBtn">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="home" style="padding:130px 0 90px">
+ <div class="fallback-bg"></div>
+ <video id="bgvideo" autoplay muted loop playsinline preload="auto" poster="">
+  <source src="IMG_5877.MP4" type="video/mp4">
+  <source src="assets/hero.webm" type="video/webm">
+ </video>
+ <div class="gridfloor"></div><div class="scan"></div>
+ <canvas id="hero3d"></canvas><div class="vignette"></div>
+ <div class="wrap"><div class="hero-copy">
+  <div class="eyebrow"><i></i>Precision • Quality • Reliability</div>
+  <h1><span class="l"><span>Engineering</span></span><span class="l"><span>ideas into</span></span><span class="l"><span class="grad">reality.</span></span></h1>
+  <p>Your manufacturing partner for machine shop services, die casting and industrial fabrication. From concept to finished component, we focus on precision and dependable quality.</p>
+  <div class="hero-actions"><a class="btn" href="#contact">REQUEST A QUOTE →</a><a class="btn secondary" href="#services">EXPLORE SERVICES</a></div>
+ </div></div>
+ <div class="hero-chips"><div class="chip"><b>01</b> MACHINING</div><div class="chip"><b>02</b> DIE CASTING</div><div class="chip"><b>03</b> FABRICATION</div></div>
+ <button class="motion-toggle" id="mt">⏸ PAUSE MOTION</button>
+ <div class="scroll-cue"></div>
+</section>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<div class="stats"><div class="wrap stats-row">
+ <div class="stat reveal"><b data-n="30000" data-format="comma">0</b><small>sq ft facility in Hosur</small></div>
+ <div class="stat reveal"><b data-n="18" data-s="+">0</b><small>years in fabrication and heavy engineering</small></div>
+ <div class="stat reveal"><b data-n="4">0</b><small>certified management systems</small></div>
+ <div class="stat reveal"><b data-n="13">0</b><small>OEM and industrial customers</small></div>
+</div></div>
+
+<section id="services"><div class="wrap"><div class="section-head reveal"><div class="kicker">What we do</div><h2>Precision manufacturing, built around your requirements</h2><p>From accurately machined components to cast parts and fabricated assemblies, explore the capabilities behind every project.</p></div>
+ <div class="services">
+  <article class="service reveal"><div class="service-visual"><img class="service-photo" src="Precision CNC Milling in a Modern Machine Shop.png" alt="Precision CNC milling in a modern machine shop"><small>PRECISION MACHINING</small></div><div class="service-copy"><h3>Machine Shop</h3><p>Machining support for accurate components, finishing operations and custom part requirements based on your drawings and specifications.</p><a class="more" href="#contact">DISCUSS YOUR REQUIREMENT <span>→</span></a></div></article>
+  <article class="service reveal"><div class="service-visual"><img class="service-photo" src="Precision Aluminum Cast Components.png" alt="Precision aluminum cast components"><small>DIE-CAST COMPONENTS</small></div><div class="service-copy"><h3>Die Casting</h3><p>Die-cast component manufacturing support with attention to dimensional consistency, component finish and production requirements.</p><a class="more" href="#contact">DISCUSS YOUR REQUIREMENT <span>→</span></a></div></article>
+  <article class="service reveal"><div class="service-visual"><img class="service-photo" src="sheetmetal.png" alt="Precision sheet metal and fabricated assemblies"><small>FABRICATED ASSEMBLIES</small></div><div class="service-copy"><h3>Fabrication</h3><p>Industrial fabrication solutions for made-to-order structures, sheet-metal parts and assemblies to suit project specifications.</p><a class="more" href="#contact">DISCUSS YOUR REQUIREMENT <span>→</span></a></div></article>
+ </div></div></section>
+
+<section class="about" id="about"><div class="wrap about-grid">
+ <div class="about-visual reveal"><canvas id="about3d"></canvas><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><small>DRAG TO ROTATE · MADE WITH PRECISION</small></div>
+ <div class="about-copy reveal"><div class="kicker">About JARAA</div><h2>A precision-focused manufacturing partner</h2>
+  <p>Jaraa Global Engineering is known for its precision-focused mindset and attention to detail. We work closely with customers to develop solutions that meet product specifications and schedules.</p>
+  <p>With experience in materials and machining technology, we take a collaborative engineering approach to help customers choose the right material for their application.</p>
+  <div class="ticks">
+   <div class="tick"><strong>Vision</strong><span>To be an admired centre of excellence in machining, sub-assemblies and fabrication, and a one-stop solution for our customers.</span></div>
+   <div class="tick"><strong>Mission</strong><span>To offer comprehensive engineering solutions that meet each client’s needs, in a work environment that is engaging and productive.</span></div>
+   <div class="tick"><strong>Quality policy</strong><span>Continual improvement by delivering quality parts at the specified time and in the required quantity, for total customer satisfaction.</span></div>
+  </div></div>
+</div></section>
+
+<section class="leadership" id="leadership"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">Leadership team</div><h2>Experienced leadership, engineering forward</h2><p>Our leadership brings deep industrial knowledge, operational discipline and customer-focused expertise.</p></div>
+ <div class="leadership-grid">
+  <article class="leader-card reveal" tabindex="0" role="button" aria-label="Flip Mr. Ramkumar S. leadership profile" aria-expanded="false">
+   <div class="leader-card-inner"><div class="leader-card-front"><div class="leader-avatar"><img src="profile_images/Mr.ramkumar s.png" alt="Mr. Ramkumar S."></div><h3>Mr. Ramkumar S.</h3><span class="leader-role">Managing Director</span><span class="flip-hint">View profile ↗</span></div><div class="leader-card-back"><span class="leader-role">Managing Director</span><h3>Mr. Ramkumar S.</h3><p>With over 24 years of experience in industrial manufacturing, he has extensive expertise in precision components, tooling and fixtures. His professional journey has spanned across India and Dubai.</p><span class="flip-hint">Back ↶</span></div></div>
+  </article>
+  <article class="leader-card reveal" tabindex="0" role="button" aria-label="Flip Mrs. Umarani S. leadership profile" aria-expanded="false">
+   <div class="leader-card-inner"><div class="leader-card-front"><div class="leader-avatar"><img src="profile_images/uma.png" alt="Mrs. Umarani S."></div><h3>Mrs. Umarani S.</h3><span class="leader-role">Director, Finance</span><span class="flip-hint">View profile ↗</span></div><div class="leader-card-back"><span class="leader-role">Director, Finance</span><h3>Mrs. Umarani S.</h3><p>With 15 years of experience, she possesses a strong background in accounting and finance.</p><span class="flip-hint">Back ↶</span></div></div>
+  </article>
+  <article class="leader-card reveal" tabindex="0" role="button" aria-label="Flip Mr. Prasanna S. leadership profile" aria-expanded="false">
+   <div class="leader-card-inner"><div class="leader-card-front"><div class="leader-avatar"><img src="profile_images/prasana.png" alt="Mr. Prasanna S."></div><h3>Mr. Prasanna S.</h3><span class="leader-role">Business Head</span><span class="flip-hint">View profile ↗</span></div><div class="leader-card-back"><span class="leader-role">Business Head</span><h3>Mr. Prasanna S.</h3><p>With 25 years of experience in supply chain management (SCM) and business development, he has a professional background that includes working in multinational corporations (MNCs) both in India and the USA.</p><span class="flip-hint">Back ↶</span></div></div>
+  </article>
+  <article class="leader-card reveal" tabindex="0" role="button" aria-label="Flip Mr. Murugesan P. leadership profile" aria-expanded="false">
+   <div class="leader-card-inner"><div class="leader-card-front"><div class="leader-avatar" aria-hidden="true">MP</div><h3>Mr. Murugesan P.</h3><span class="leader-role">Plant Manager</span><span class="flip-hint">View profile ↗</span></div><div class="leader-card-back"><span class="leader-role">Plant Manager</span><h3>Mr. Murugesan P.</h3><p>Leads plant operations and business development for the sheet metal, earthmoving and precast product lines.</p><span class="flip-hint">Back ↶</span></div></div>
+  </article>
+ </div>
+</div></section>
+
+<section id="gallery"><div class="wrap"><div class="section-head reveal"><div class="kicker">Project gallery</div><h2>Work from our shop floor</h2><p>A look at our projects, components, and manufacturing capabilities.</p></div>
+ <div class="gallery-grid" id="galleryGrid" aria-live="polite"><p class="gallery-empty">Gallery pictures are loading.</p></div>
+</div></section>
+
+<section id="certificates"><div class="wrap"><div class="section-head reveal"><div class="kicker">Quality credentials</div><h2>Our certificates</h2><p>Registered management and quality certifications supporting our manufacturing processes.</p></div>
+ <div class="certificates">
+  <figure class="certificate-card reveal" tabindex="0" role="button" aria-label="Open ISO 14001:2015 certificate"><div class="certificate-image"><img src="01.jpg" alt="ICL ISO 14001:2015 Environmental Management System certificate"></div><figcaption><span>ISO 14001:2015</span><span>↗</span></figcaption></figure>
+  <figure class="certificate-card reveal" tabindex="0" role="button" aria-label="Open IATF 16949:2016 certificate"><div class="certificate-image"><img src="02.jpg" alt="DQS IATF 16949:2016 Quality Management System certificate"></div><figcaption><span>IATF 16949:2016</span><span>↗</span></figcaption></figure>
+  <figure class="certificate-card reveal" tabindex="0" role="button" aria-label="Open ISO 9001:2015 certificate"><div class="certificate-image"><img src="03.jpg" alt="DQS ISO 9001:2015 Quality Management System certificate"></div><figcaption><span>ISO 9001:2015</span><span>↗</span></figcaption></figure>
+ </div></div></section>
+
+<dialog id="certificateDialog" aria-label="Image preview"><div class="dialog-bar"><button type="button" id="closeCertificate" aria-label="Close image preview">×</button></div><img id="certificateDialogImage" alt=""></dialog>
+
+<section id="partners"><div class="wrap"><div class="section-head reveal"><div class="kicker">Top Brands</div><h2>Our Associate Partners</h2></div>
+ <div class="partners-grid">
+  <div class="partner-logo reveal"><img src="clientlogos/01.png" alt="Buhler"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/02.png" alt="Virya Mobility"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/03.png" alt="Indo-MIM"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/04.png" alt="AVTEC CK Birla Group"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/05.png" alt="Schneider Electric"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/06.png" alt="Siemens Healthineers"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/7.png" alt="Prospira"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/8.png" alt="Skanray Healthcare"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/9.png" alt="Electra EV"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/10.png" alt="Gardner Aerospace"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/11.png" alt="BFG India"></div>
+  <div class="partner-logo reveal"><img src="clientlogos/12.png" alt="Uno Minda"></div>
+ </div></div></section>
+
+<section id="process"><div class="wrap"><div class="section-head reveal"><div class="kicker">How we work</div><h2>From requirement to finished part</h2><p>A straightforward process keeps your project clear at every stage.</p></div><div class="process">
+ <div class="step reveal"><b>01</b><h3>Share requirement</h3><p>Send your drawing, sample, material and quantity details.</p></div>
+ <div class="step reveal"><b>02</b><h3>Review &amp; quote</h3><p>We review the scope and discuss feasibility, timeline and quotation.</p></div>
+ <div class="step reveal"><b>03</b><h3>Manufacturing</h3><p>Work proceeds according to the agreed specifications.</p></div>
+ <div class="step reveal"><b>04</b><h3>Inspection &amp; delivery</h3><p>Parts are checked against agreed requirements before dispatch.</p></div>
+</div></div></section>
+
+<section id="blog"><div class="wrap"><div class="section-head reveal"><div class="kicker">Blog</div><h2>Insights from precision manufacturing</h2><p>News, ideas, and technical perspectives from the JARAA team.</p></div>
+ <div class="blog-posts" id="blogPosts" aria-live="polite"><p class="gallery-empty">Blog articles are loading.</p></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap contact-grid"><div class="reveal"><div class="eyebrow"><i></i>Let's build something</div><h2>Have a component or project in mind?</h2><p>Contact JARAA to discuss machine shop, die casting or fabrication requirements. Share your drawing or project details and request a quotation.</p>
+ <div class="contact-details"><div class="detail"><small>Phone</small><strong><a id="contactPhone" href="tel:+917900276002">+91 790-027-6002</a></strong></div><div class="detail"><small>Email</small><strong><a id="contactEmail" href="mailto:prasanna.s@jaraaglobal.in">prasanna.s@jaraaglobal.in</a></strong></div><div class="detail"><small>Location</small><strong><span id="contactCompany">JARAA Global Engineering Private Limited</span><br><span id="contactAddress">Plot No. E 19-J, SIPCOT Industrial Park Phase-II, Expansion-II, Moranapalli Village, Hosur-635109, Tamil Nadu, India.</span></strong></div></div>
+ <div class="map-card"><div class="map-heading"><strong>JARAA location</strong><a id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=JARAA+Global+Engineering+Private+Limited%2C+Plot+No.+E+19-J%2C+SIPCOT+Industrial+Park+Phase-II%2C+Expansion-II%2C+Moranapalli+Village%2C+Hosur%2C+Tamil+Nadu+635109%2C+India" target="_blank" rel="noopener noreferrer">Open JARAA in Google Maps ↗</a></div><iframe id="mapFrame" title="JARAA Global Engineering Private Limited location map" src="https://maps.google.com/maps?q=JARAA+Global+Engineering+Private+Limited,+Plot+No.+E+19-J,+SIPCOT+Industrial+Park+Phase-II,+Expansion-II,+Moranapalli+Village,+Hosur,+Tamil+Nadu+635109,+India&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
+ <form class="contact-form reveal" id="form"><h3>Send an enquiry</h3>
+ <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" required maxlength="120" placeholder="Enter your name"></div>
+ <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" name="phone" required maxlength="40" placeholder="Enter your phone number"></div>
+ <div class="field"><label for="service">SERVICE REQUIRED</label><select id="service" name="service"><option>Machine Shop</option><option>Die Casting</option><option>Fabrication</option><option>Multiple services</option></select></div>
+ <div class="field"><label for="message">PROJECT DETAILS</label><textarea id="message" name="message" maxlength="5000" placeholder="Tell us about your requirement"></textarea></div>
+ <div aria-hidden="true" style="position:absolute;left:-10000px"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+ <button class="btn" type="submit">SUBMIT ENQUIRY →</button></form></div></section>
+</main>
+<footer class="site-footer">
+ <div class="footer-wrap footer-grid">
+  <div class="footer-about">
+   <img src="jaraa-global.png" alt="JARAA Global Engineering">
+   <p>Jaraa Global Engineering is a company known for its precision-focused mindset and attention to detail.</p>
+  </div>
+  <div class="footer-column">
+   <h2>Quick Link</h2>
+   <ul class="footer-list">
+    <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#process">Our Process</a></li><li><a href="#blog">Blog</a></li><li><a href="profiles.php">Company profiles</a></li><li><a href="careers.php">Careers</a></li><li><a href="#contact">Contact us</a></li>
+   </ul>
+  </div>
+  <div class="footer-column">
+   <h2>Industry</h2>
+   <ul class="footer-list">
+    <li>Aerospace</li><li>Automobile &amp; EV</li><li>General Engineering</li><li>Medical</li><li>Railways</li><li>Oil &amp; Gas</li>
+   </ul>
+  </div>
+  <div class="footer-column">
+   <h2>Contact Us</h2>
+   <div class="footer-contact">
+    <a id="footerPhone" href="tel:+917900276002"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02z"/></svg>+91 790-027-6002</a>
+    <a id="footerEmail" href="mailto:prasanna.s@jaraaglobal.in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2M2 9v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9l-10 6z"/></svg>prasanna.s@jaraaglobal.in</a>
+    <p class="footer-address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v14l10-5 10 5V7zm0 2.2 6 3v10.6l-6-3zm-2 12.6-6 3V8.2l6-3z"/></svg><span id="footerAddress">Plot No. E 19-J, SIPCOT Industrial Park Phase-II, Expansion-II, Moranapalli Village, Hosur-635109, TN, India.</span></p>
+   </div>
+   <h2 class="social-title">Follow Us</h2>
+   <div class="social-links" aria-label="Social media">
+    <span class="social-link" aria-label="LinkedIn">in</span>
+    <span class="social-link" aria-label="Facebook">f</span>
+   </div>
+  </div>
+ </div>
+ <div class="footer-bottom"><div class="footer-wrap"><span>© <span id="year"></span> JARAA Global Engineering. All rights reserved.</span><span>Precision · Quality · Reliability</span><a class="footer-admin-link" href="admin/index.php">Admin Login</a></div></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+
+/* editable site content from local PHP file storage */
+async function loadEditableContent(){
+ const gallery=$('#galleryGrid'),posts=$('#blogPosts');
+ try{
+  const response=await fetch('admin/public-content.php',{cache:'no-store'});
+  if(!response.ok)throw new Error('Content request failed with status '+response.status);
+  const data=await response.json(),settings=data.settings||{};
+  const phone=settings.phone||'',email=settings.email||'',company=settings.company||'',address=settings.address||'';
+  $('#contactPhone').textContent=phone;$('#contactPhone').href='tel:'+phone.replace(/[^\d+]/g,'');
+  $('#contactEmail').textContent=email;$('#contactEmail').href='mailto:'+email;
+  $('#contactCompany').textContent=company;$('#contactAddress').textContent=address;
+  $('#footerPhone').lastChild.textContent=phone;$('#footerPhone').href='tel:'+phone.replace(/[^\d+]/g,'');
+  $('#footerEmail').lastChild.textContent=email;$('#footerEmail').href='mailto:'+email;
+  $('#footerAddress').textContent=address;
+  const mapQuery=encodeURIComponent(company+', '+address);
+  $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+mapQuery;
+  $('#mapFrame').src='https://maps.google.com/maps?q='+mapQuery+'&z=17&output=embed';
+
+  gallery.replaceChildren();
+  (data.gallery||[]).forEach(item=>{
+   const figure=document.createElement('figure');figure.className='gallery-card';
+   const image=document.createElement('img');image.src=item.image;image.alt=item.title||'JARAA project';image.loading='lazy';
+   const caption=document.createElement('figcaption');caption.textContent=item.title||'JARAA project';
+   figure.append(image,caption);makePreviewable(figure,image,image.alt);gallery.append(figure);
+  });
+  if(!gallery.children.length){const empty=document.createElement('p');empty.className='gallery-empty';empty.textContent='Project photos will be added to our gallery soon.';gallery.append(empty)}
+
+  posts.replaceChildren();
+  (data.posts||[]).forEach(post=>{
+   const card=document.createElement('article');card.className='blog-card';
+   if(post.image){const image=document.createElement('img');image.src=post.image;image.alt=post.title;image.loading='lazy';card.append(image)}
+   const copy=document.createElement('div');copy.className='blog-card-copy';
+   const date=document.createElement('time');date.dateTime=post.date||'';date.textContent=post.date||'';
+   const title=document.createElement('h3');title.textContent=post.title||'';
+   const excerpt=document.createElement('p');excerpt.textContent=post.excerpt||'';
+   const link=document.createElement('a');link.href='blog.php?id='+encodeURIComponent(post.id);link.textContent='READ ARTICLE →';
+   copy.append(date,title,excerpt,link);card.append(copy);posts.append(card);
+  });
+  if(!posts.children.length){const empty=document.createElement('p');empty.className='gallery-empty';empty.textContent='New articles will appear here soon.';posts.append(empty)}
+ }catch(error){
+  console.error('Unable to load editable website content:',error);
+  gallery.textContent='The project gallery is temporarily unavailable.';
+  posts.textContent='Blog articles are temporarily unavailable.';
+ }
+}
+loadEditableContent();
+
+/* marquee */
+const words=['Precision Machining','Die Casting','Fabrication','Custom Components','Finishing','Assemblies','Inspection'];
+$('#track').innerHTML=(words.map(w=>`<span>${w}</span><em>◆</em>`).join('')).repeat(4);
+
+/* menu, header, progress, active link */
+const hdr=$('#hdr'),menuButton=$('#menuBtn');
+const setMenuOpen=open=>{
+ hdr.classList.toggle('open',open);
+ menuButton.setAttribute('aria-expanded',String(open));
+ menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+ menuButton.textContent=open?'×':'☰';
+};
+menuButton.addEventListener('click',()=>setMenuOpen(!hdr.classList.contains('open')));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenuOpen(false)});
+const links=$$('nav a[href^="#"]'),secs=links.map(a=>$(a.getAttribute('href')));
+let sy=0;
+addEventListener('scroll',()=>{
+ sy=scrollY;hdr.classList.toggle('scrolled',sy>40);
+ $('#progress').style.width=(sy/(document.body.scrollHeight-innerHeight)*100)+'%';
+ let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+ links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+},{passive:true});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ const b=e.target.querySelector('[data-n]');
+ if(b){const n=+b.dataset.n,s=b.dataset.s||'',format=b.dataset.format,t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1400,1),value=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=(format==='comma'?value.toLocaleString('en-US'):value)+s;if(p<1)requestAnimationFrame(f)})(t0)}
+}),{threshold:.15});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+
+/* cursor glow */
+const glow=$('#glow');
+addEventListener('mousemove',e=>{glow.style.opacity=1;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+/* 3D tilt cards */
+$$('.service').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--ry',((x-.5)*14)+'deg');c.style.setProperty('--rx',((.5-y)*14)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+ c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+
+/* leadership card tilt */
+$$('.leader-card').forEach(card=>{
+ card.addEventListener('mousemove',e=>{if(matchMedia('(hover:none)').matches||card.classList.contains('flipped'))return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`translateY(-6px) perspective(800px) rotateY(${x*5}deg) rotateX(${y*-5}deg)`;
+ });
+ card.addEventListener('mouseleave',()=>{card.style.transform=''});
+ const flip=()=>{
+  card.classList.toggle('flipped');
+  card.setAttribute('aria-expanded',String(card.classList.contains('flipped')));
+ };
+ card.addEventListener('click',flip);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+});
+
+/* image preview: certificates and gallery photos share one dialog */
+const certificateDialog=$('#certificateDialog'),certificateImage=$('#certificateDialogImage');
+function makePreviewable(card,img,label){
+ const open=()=>{
+  certificateImage.src=img.src;
+  certificateImage.alt=img.alt;
+  certificateDialog.setAttribute('aria-label',label);
+  if(typeof certificateDialog.showModal==='function')certificateDialog.showModal();
+ };
+ card.tabIndex=0;card.setAttribute('role','button');
+ if(!card.hasAttribute('aria-label'))card.setAttribute('aria-label','Enlarge photo: '+label);
+ card.addEventListener('click',open);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+}
+$$('.certificate-card').forEach(card=>{const img=card.querySelector('img');makePreviewable(card,img,img.alt)});
+$('#closeCertificate').addEventListener('click',()=>certificateDialog.close());
+certificateDialog.addEventListener('click',e=>{if(e.target===certificateDialog)certificateDialog.close()});
+
+/* form */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4200)};
+$('#form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,values=Object.fromEntries(new FormData(form).entries());
+ const submitButton=form.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ try{
+  const response=await fetch('admin/public-content.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,action:'submit_enquiry'}),credentials:'same-origin'});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Unable to submit your enquiry.');
+  form.reset();toast('Thank you. Your enquiry has been sent.');
+ }catch(error){toast(error.message||'Unable to submit your enquiry. Please try again.')}
+ finally{submitButton.disabled=false}
+});
+
+/* background video: hide if file missing, toggle motion */
+const vid=$('#bgvideo');let motion=true;
+vid.addEventListener('error',()=>vid.style.display='none',true);
+vid.querySelectorAll('source').forEach(s=>s.addEventListener('error',()=>{if(!vid.querySelector('source:not([data-bad])')){}}));
+vid.addEventListener('loadeddata',()=>vid.style.display='block');
+$('#mt').onclick=function(){motion=!motion;this.textContent=motion?'⏸ PAUSE MOTION':'▶ PLAY MOTION';motion?vid.play().catch(()=>{}):vid.pause()};
+setTimeout(()=>{if(vid.readyState<2)vid.style.display='none'},2500);
+
+/* ---------- THREE.JS ---------- */
+if(!window.THREE||!(function(){try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})())return;
+const T=THREE;
+function gearShape(teeth,R,r,hole,spokes){
+ const s=new T.Shape(),st=Math.PI*2/teeth,P=(a,rad)=>[Math.cos(a)*rad,Math.sin(a)*rad];
+ for(let i=0;i<teeth;i++){const a=i*st;
+  [[0,r],[.18,R],[.44,R],[.62,r]].forEach(([k,rad],j)=>{const [x,y]=P(a+st*k,rad);(i===0&&j===0)?s.moveTo(x,y):s.lineTo(x,y)})}
+ s.closePath();
+ const h=new T.Path();h.absarc(0,0,hole,0,Math.PI*2,true);s.holes.push(h);
+ for(let i=0;i<spokes;i++){const a=i/spokes*Math.PI*2,c=new T.Path(),pr=(r+hole)/2;c.absarc(Math.cos(a)*pr,Math.sin(a)*pr,(r-hole)*.26,0,Math.PI*2,true);s.holes.push(c)}
+ return s;
+}
+function gear(teeth,R,r,hole,spokes,depth,color,rough){
+ const g=new T.ExtrudeGeometry(gearShape(teeth,R,r,hole,spokes),{depth,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:24});
+ g.translate(0,0,-depth/2);
+ const m=new T.Mesh(g,new T.MeshStandardMaterial({color,metalness:.75,roughness:rough||.32,flatShading:false}));
+ const e=new T.LineSegments(new T.EdgesGeometry(g,40),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));
+ m.add(e);return m;
+}
+function setup(canvas,build,opts){
+ const ren=new T.WebGLRenderer({canvas,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(opts.fov||40,1,.1,100);cam.position.set(0,0,opts.z||12);
+ scene.add(new T.HemisphereLight(0xbfe3ff,0x10283c,.9));
+ const d=new T.DirectionalLight(0xffffff,1.3);d.position.set(5,6,8);scene.add(d);
+ const o=new T.PointLight(0xea7926,2.4,40);o.position.set(-6,-3,5);scene.add(o);
+ const b=new T.PointLight(0x35a8f0,2.2,40);b.position.set(6,3,4);scene.add(b);
+ const api=build(scene,cam)||{};let vis=true,mx=0,my=0,drag=false,rx=0,ry=0;
+ canvas.classList.add('is-ready');
+ const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();api.resize&&api.resize(cam.aspect)};
+ size();addEventListener('resize',size);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(canvas);
+ const host=opts.host||window;
+ host.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;if(drag){ry+=e.movementX*.01;rx+=e.movementY*.01}});
+ if(opts.drag){canvas.style.cursor='grab';canvas.addEventListener('mousedown',()=>{drag=true;canvas.style.cursor='grabbing'});addEventListener('mouseup',()=>{drag=false;canvas.style.cursor='grab'})}
+ const clock=new T.Clock();
+ (function loop(){requestAnimationFrame(loop);if(!vis||(!motion&&opts.hero))return;
+  api.tick&&api.tick(clock.getElapsedTime(),{mx,my,rx,ry,scroll:sy});ren.render(scene,cam)})();
+}
+
+/* ABOUT scene: precision flange part, draggable */
+setup($('#about3d'),(scene,cam)=>{
+ const s=new T.Shape();s.absarc(0,0,2.3,0,Math.PI*2,false);
+ const c=new T.Path();c.absarc(0,0,.9,0,Math.PI*2,true);s.holes.push(c);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2,h=new T.Path();h.absarc(Math.cos(a)*1.65,Math.sin(a)*1.65,.2,0,Math.PI*2,true);s.holes.push(h)}
+ const g=new T.ExtrudeGeometry(s,{depth:.7,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:4,curveSegments:48});g.translate(0,0,-.35);
+ const part=new T.Mesh(g,new T.MeshStandardMaterial({color:0x8fb4cf,metalness:.85,roughness:.28}));
+ const boss=new T.Mesh(new T.CylinderGeometry(1.25,1.25,1.2,64,1,true).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:0x1981c3,metalness:.8,roughness:.3,side:T.DoubleSide}));
+ const wire=new T.LineSegments(new T.EdgesGeometry(g,35),new T.LineBasicMaterial({color:0xea7926}));
+ const halo=new T.Mesh(new T.TorusGeometry(3.2,.025,8,120),new T.MeshBasicMaterial({color:0xea7926}));
+ const halo2=new T.Mesh(new T.TorusGeometry(3.7,.015,8,120),new T.MeshBasicMaterial({color:0x35a8f0}));
+ const grp=new T.Group();grp.add(part,boss,wire,halo,halo2);grp.rotation.x=.5;scene.add(grp);
+ return{tick(t,m){grp.rotation.y=t*.4+m.ry;grp.rotation.x=.5+m.rx*.5+Math.sin(t*.6)*.1;halo.rotation.x=t*.5;halo2.rotation.y=-t*.4}};
+},{z:9.5,drag:true,host:$('.about-visual'),fov:42});
+
+/* SERVICE scenes: machining, casting and fabrication components */
+$$('.service-model').forEach((canvas,index)=>{
+ setup(canvas,(scene)=>{
+  const grp=new T.Group();scene.add(grp);
+  if(index===0){
+   const workpiece=gear(16,1.35,1.08,.38,5,.42,0x9bb7c8,.26);
+   const spindle=new T.Mesh(new T.CylinderGeometry(.3,.3,.7,36).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:0x35a8f0,metalness:.8,roughness:.25}));
+   spindle.position.set(0,1.45,.35);
+   const tool=new T.Mesh(new T.CylinderGeometry(.2,.06,.65,24).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:0xd9e5ed,metalness:.9,roughness:.2}));
+   tool.position.set(0,.92,.35);
+   grp.add(workpiece,spindle,tool);
+  }else if(index===1){
+   const shape=new T.Shape();
+   shape.moveTo(-1,-.65);shape.lineTo(-.8,-.9);shape.lineTo(.65,-.9);shape.lineTo(1,-.55);shape.lineTo(1,.62);shape.lineTo(.72,.9);shape.lineTo(-.72,.9);shape.lineTo(-1,.62);shape.closePath();
+   [[-.65,-.55],[.65,-.55],[-.65,.55],[.65,.55],[0,0]].forEach(([x,y])=>{const h=new T.Path();h.absarc(x,y,.16,0,Math.PI*2,true);shape.holes.push(h)});
+   const bodyGeo=new T.ExtrudeGeometry(shape,{depth:.42,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:3,curveSegments:24});bodyGeo.translate(0,0,-.21);
+   const body=new T.Mesh(bodyGeo,new T.MeshStandardMaterial({color:0xd1844f,metalness:.78,roughness:.28}));
+   const boss=new T.Mesh(new T.CylinderGeometry(.42,.48,.34,40).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:0xf0a266,metalness:.82,roughness:.24}));
+   boss.position.set(0,0,.4);
+   grp.add(body,boss);
+  }else{
+   const steel=new T.MeshStandardMaterial({color:0x9db7c8,metalness:.82,roughness:.27});
+   const warm=new T.MeshStandardMaterial({color:0xea7926,metalness:.65,roughness:.3});
+   const bar=(x,y,z,w,h,d,mat,angle)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.rotation.z=angle||0;grp.add(m)};
+   [-1,1].forEach(x=>{bar(x,0,0,.14,1.75,.16,steel);bar(x,0,-.55,.14,1.75,.16,steel)});
+   [-.82,.82].forEach(y=>{bar(0,y,0,2.2,.14,.7,steel);bar(0,y,-.55,2.2,.14,.14,steel)});
+   bar(0,0,0,2.05,.12,.14,warm);
+   bar(-.45,0,.12,.12,1.1,.12,warm,.45);bar(.45,0,.12,.12,1.1,.12,warm,-.45);
+  }
+  grp.rotation.x=.22;grp.rotation.y=-.28;
+  return{tick(t,m){grp.rotation.y=-.28+Math.sin(t*.45+index)*.16+m.mx*.08;grp.rotation.x=.22+m.my*.06}};
+ },{z:6.8,fov:42,host:canvas.parentElement});
+});
+})();
+</script>
+</body>
+</html>

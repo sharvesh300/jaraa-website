@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Industries served by JARAA Global Engineering">
+<meta name="theme-color" content="#07131f">
+<link rel="icon" type="image/png" href="jaraa-global.png">
+<title>Industries | JARAA Global Engineering</title>
+<style>
+:root{--ink:#132536;--deep:#07131f;--blue:#1981c3;--blue2:#35a8f0;--orange:#ea7926;--muted:#617181;--line:#dce6ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink);background:#eef5f9;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center}.brand img{width:68px;height:68px;object-fit:contain}
+.top-links{display:flex;align-items:center;gap:18px;color:#d4e2eb;font-size:12px;font-weight:800}.top-links a{position:relative;padding:6px 0}.top-links a:hover{color:#fff}.top-links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}.top-links a:hover:after,.top-links .active:after{width:100%}.top-links .active{color:#fff}
+.nav-cta{margin-left:4px;padding:12px 18px!important;border-radius:6px;background:linear-gradient(135deg,var(--orange),#f58d3f)!important;color:#fff!important;box-shadow:0 10px 26px rgba(234,121,38,.28)}.nav-cta:after{display:none}
+.hero{position:relative;overflow:hidden;padding:0 0 82px;background:radial-gradient(45% 70% at 90% 20%,rgba(25,129,195,.42),transparent 70%),radial-gradient(35% 60% at 10% 90%,rgba(234,121,38,.18),transparent 70%),var(--deep);color:#fff}
+.hero:before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border:1px solid rgba(255,255,255,.09);border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.018)}
+.hero-copy{position:relative;max-width:760px;padding-top:68px}.kicker{color:#ffb77f;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.hero h1{margin:14px 0 16px;font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-.05em}.hero h1 span{color:#ff9a4a}.hero p{max-width:650px;margin:0;color:#bfd0dc;font-size:16px}
+.industries{position:relative;padding:84px 0 96px}.section-head{text-align:center;max-width:680px;margin:0 auto 44px}.section-head .kicker{color:var(--blue)}.section-head h2{margin:12px 0 10px;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.04em}.section-head p{margin:0;color:var(--muted)}
+.industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.industry-card{position:relative;min-height:280px;padding:30px;border:1px solid rgba(25,129,195,.12);border-radius:16px;background:#fff;box-shadow:0 14px 40px rgba(16,40,60,.08);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.industry-card:before{content:"";position:absolute;right:-70px;bottom:-70px;width:170px;height:170px;border:1px solid rgba(25,129,195,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(25,129,195,.035),0 0 0 50px rgba(234,121,38,.025);transition:.55s}
+.industry-card:hover{transform:translateY(-10px);border-color:rgba(25,129,195,.35);box-shadow:0 28px 62px rgba(16,40,60,.16)}.industry-card:hover:before{transform:scale(1.18) rotate(20deg)}
+.industry-icon{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-bottom:24px;border:1px solid rgba(25,129,195,.18);border-radius:14px;background:linear-gradient(145deg,#edf7fc,#fff);color:var(--blue);font-size:25px;font-weight:900;box-shadow:0 10px 24px rgba(25,129,195,.10)}
+.industry-card.aero-card,.industry-card.ev-card,.industry-card.general-card,.industry-card.medical-card,.industry-card.railways-card,.industry-card.oil-card{padding:0}
+.aero-card-media,.ev-card-media,.general-card-media,.medical-card-media,.railways-card-media,.oil-card-media{position:relative;height:175px;overflow:hidden;background:#eef3f6}
+.aero-card-media:after,.ev-card-media:after,.general-card-media:after,.medical-card-media:after,.railways-card-media:after,.oil-card-media:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,19,31,.03),rgba(7,19,31,.18))}
+.aero-card-media img,.ev-card-media img,.general-card-media img,.medical-card-media img,.railways-card-media img,.oil-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s ease,transform 4s ease}
+.aero-card-media img.active,.ev-card-media img.active,.general-card-media img.active,.medical-card-media img.active,.railways-card-media img.active,.oil-card-media img.active{opacity:1;transform:scale(1)}
+.aero-card-content,.ev-card-content,.general-card-content,.medical-card-content,.railways-card-content,.oil-card-content{position:relative;padding:24px 30px 30px}
+.aero-card-content .industry-icon,.ev-card-content .industry-icon,.general-card-content .industry-icon,.medical-card-content .industry-icon,.railways-card-content .industry-icon,.oil-card-content .industry-icon{margin:-54px 0 18px;background:rgba(255,255,255,.96);box-shadow:0 12px 28px rgba(16,40,60,.16)}
+.industry-card h2{margin:0 0 10px;font-size:21px;line-height:1.25}.industry-card p{min-height:66px;margin:0 0 20px;color:var(--muted);font-size:14px}.learn{position:relative;display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.learn span{transition:.3s}.learn:hover span{transform:translateX(6px)}
+.industry-card:target{animation:targetGlow 1.8s ease}.industry-card:target .industry-icon{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+@keyframes targetGlow{0%,100%{box-shadow:0 14px 40px rgba(16,40,60,.08)}35%{box-shadow:0 0 0 5px rgba(234,121,38,.18),0 24px 60px rgba(234,121,38,.16)}}
+.industry-detail{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:54px;max-height:0;margin-top:0;padding:0 38px;border:1px solid transparent;border-radius:20px;background:linear-gradient(145deg,#fff,#f7fbfd);box-shadow:none;overflow:hidden;opacity:0;transform:translateY(20px);transition:max-height .75s cubic-bezier(.2,.8,.2,1),margin .55s ease,padding .55s ease,opacity .45s ease,transform .55s ease,border-color .45s ease,box-shadow .45s ease}
+.industry-detail.open{max-height:2400px;margin-top:82px;padding:38px;border-color:rgba(25,129,195,.12);box-shadow:0 18px 50px rgba(16,40,60,.09);opacity:1;transform:none}
+.industry-detail-copy .kicker{color:var(--blue)}.industry-detail h2{margin:10px 0 18px;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.05em}.industry-detail-copy p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.aero-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,150px);gap:12px}.aero-gallery figure{position:relative;margin:0;overflow:hidden;border-radius:12px;background:#eef3f6}.aero-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .35s ease}.aero-gallery figure:hover img{transform:scale(1.08)}
+.ev-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:150px;gap:12px}.ev-gallery figure{position:relative;margin:0;overflow:hidden;border-radius:12px;background:#eef3f6}.ev-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .35s ease}.ev-gallery figure:hover img{transform:scale(1.08)}
+.detail-highlight{display:flex;gap:14px;margin-top:22px}.detail-highlight span{flex:1;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.detail-highlight b{display:block;color:var(--blue);font-size:18px;margin-bottom:2px}
+.cta{margin-top:56px;padding:34px 38px;border-radius:16px;background:linear-gradient(135deg,var(--deep),#123553);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{margin:0;font-size:clamp(24px,3vw,34px)}.cta p{margin:4px 0 0;color:#bdcdd8;font-size:13px}.cta a{flex-shrink:0;padding:13px 18px;border-radius:8px;background:linear-gradient(135deg,var(--orange),#f58d3f);font-size:12px;font-weight:900;box-shadow:0 10px 26px rgba(234,121,38,.28)}
+.footer{padding:18px 0;background:#07131f;color:#90a5b3;font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a:hover{color:#fff}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-links{gap:14px}.industry-detail,.industry-detail.open{grid-template-columns:1fr}.aero-gallery{grid-template-rows:repeat(2,210px)}.ev-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}}
+@media(max-width:600px){.topbar{height:72px}.brand img{width:54px;height:54px}.top-links a:not(.active){display:none}.hero{padding-bottom:58px}.hero-copy{padding-top:44px}.industries{padding:62px 0}.industry-grid{grid-template-columns:1fr}.industry-card{min-height:0}.industry-card p{min-height:0}.industry-detail.open{gap:28px;margin-top:58px;padding:22px}.industry-detail{padding:0 22px}.aero-gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 150px}.aero-gallery figure:first-child{grid-column:1/3;grid-row:auto}.aero-gallery figure:not(:first-child):nth-child(3){display:block}.ev-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.detail-highlight{flex-direction:column}.cta{align-items:flex-start;flex-direction:column;padding:28px 24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav class="topbar" aria-label="Industries navigation">
+   <a class="brand" href="index.html" aria-label="JARAA Global Engineering"><img src="jaraa-global.png" alt="JARAA Global Engineering"></a>
+   <div class="top-links"><a href="index.html">HOME</a><a href="index.html#services">OUR SERVICES</a><a href="index.html#about">ABOUT US</a><a class="active" href="industries.html">INDUSTRIES</a><a href="index.html#gallery">GALLERY</a><a href="index.html#certificates">CERTIFICATES</a><a href="index.html#blog">BLOG</a><a href="profiles.php">PROFILES</a><a href="careers.php">CAREERS</a><a href="index.html#contact">CONTACT</a><a class="nav-cta" href="index.html#contact">GET A QUOTE →</a></div>
+  </nav>
+  <div class="hero-copy"><span class="kicker">Industries we serve</span><h1>Engineering solutions across <span>critical sectors.</span></h1><p>Precision manufacturing support for demanding applications, supported by quality systems, technical experience and dependable delivery.</p></div>
+ </div>
+</header>
+<main>
+<section class="industries"><div class="wrap">
+ <div class="section-head reveal"><span class="kicker">Specialist capabilities</span><h2>Built for your industry</h2><p>Explore manufacturing solutions tailored to the requirements of each sector.</p></div>
+ <div class="industry-grid">
+  <article class="industry-card aero-card reveal" id="aerospace">
+   <div class="aero-card-media" aria-label="Aerospace component slideshow">
+    <img class="active" src="aero_images/13.jpg" alt="Precision aerospace machined assembly">
+    <img src="aero_images/27.jpg" alt="Precision aerospace threaded component">
+    <img src="aero_images/37.jpg" alt="CNC machined aerospace fitting">
+    <img src="aero_images/40.jpg" alt="Precision aerospace component">
+    <img src="aero_images/41.jpg" alt="Machined aerospace cylindrical part">
+    <img src="aero_images/46.png" alt="Aerospace precision bushing">
+   </div>
+   <div class="aero-card-content"><div class="industry-icon" aria-hidden="true">A</div><h2>Aerospace</h2><p>Machined and fabricated parts under an AS9100D-certified quality system.</p><a class="learn" href="#aerospace-detail">Learn more <span>→</span></a></div>
+  </article>
+  <article class="industry-card ev-card reveal" id="automobile-ev">
+   <div class="ev-card-media" aria-label="Automobile and EV component slideshow">
+    <img class="active" src="Automobile_images/1.jpg" alt="Aluminum automobile and EV heat sink">
+    <img src="Automobile_images/10.jpg" alt="Automotive precision housing">
+    <img src="Automobile_images/25.jpg" alt="EV machined component">
+    <img src="Automobile_images/24.jpg" alt="Automobile forged bracket">
+    <img src="Automobile_images/2.jpg" alt="EV cooling assembly">
+    <img src="Automobile_images/26.jpg" alt="Precision casting component">
+    <img src="Automobile_images/3.jpg" alt="Automobile machined rail">
+    <img src="Automobile_images/29.jpg" alt="Automotive gearbox cover">
+    <img src="Automobile_images/30.jpg" alt="EV linkage component">
+    <img src="Automobile_images/32.jpg" alt="Machined EV component">
+    <img src="Automobile_images/33.jpg" alt="Precision machined block">
+    <img src="Automobile_images/39.jpg" alt="Automobile machined bracket">
+    <img src="Automobile_images/4.jpg" alt="Automotive fabricated tray">
+    <img src="Automobile_images/9.jpg" alt="EV motor component">
+   </div>
+   <div class="ev-card-content"><div class="industry-icon" aria-hidden="true">EV</div><h2>Automobile and EV</h2><p>IATF 16949 parts, EV enclosures, frames and formed sections.</p><a class="learn" href="#automobile-ev-detail">Learn more <span>→</span></a></div>
+  </article>
+  <article class="industry-card general-card reveal" id="general-engineering">
+   <div class="general-card-media" aria-label="General engineering component slideshow">
+    <img class="active" src="General Engineering_Images/14.jpg" alt="Precision general engineering fixture">
+    <img src="General Engineering_Images/18.jpg" alt="CNC machined general engineering valve body">
+    <img src="General Engineering_Images/34.jpg" alt="Precision machined general engineering spindle">
+    <img src="General Engineering_Images/35.jpg" alt="General engineering cutting component">
+    <img src="General Engineering_Images/36.jpg" alt="Precision cylindrical general engineering part">
+    <img src="General Engineering_Images/7.jpg" alt="General engineering clamp assembly">
+   </div>
+   <div class="general-card-content"><div class="industry-icon" aria-hidden="true">GE</div><h2>General engineering</h2><p>Electrical panel enclosures, platforms, frames and machined parts.</p><a class="learn" href="#general-engineering-detail">Learn more <span>→</span></a></div>
+  </article>
+  <article class="industry-card medical-card reveal" id="medical">
+   <div class="medical-card-media" aria-label="Medical component slideshow">
+    <img class="active" src="Medical_images/21.jpg" alt="Precision medical machined bracket">
+    <img src="Medical_images/28.jpg" alt="Medical precision sprocket">
+    <img src="Medical_images/43.png" alt="Medical square flange component">
+    <img src="Medical_images/44.png" alt="Medical precision machining plate">
+    <img src="Medical_images/45.png" alt="Medical CNC tooling plate">
+    <img src="Medical_images/5.jpg" alt="Medical precision housing">
+   </div>
+   <div class="medical-card-content"><div class="industry-icon" aria-hidden="true">M</div><h2>Medical</h2><p>Precision parts with inspection records for medical equipment makers.</p><a class="learn" href="#medical-detail">Learn more <span>→</span></a></div>
+  </article>
+  <article class="industry-card railways-card reveal" id="railways">
+   <div class="railways-card-media" aria-label="Railway component slideshow">
+    <img class="active" src="Railways_images/47.png" alt="Railway precision assembly component">
+    <img src="Railways_images/48.png" alt="Railway structural precision component">
+    <img src="Railways_images/49.png" alt="Railway machined assembly set">
+   </div>
+   <div class="railways-card-content"><div class="industry-icon" aria-hidden="true">R</div><h2>Railways</h2><p>High-precision CNC machined components with SPC.</p><a class="learn" href="#railways-detail">Learn more <span>→</span></a></div>
+  </article>
+  <article class="industry-card oil-card reveal" id="oil-gas">
+   <div class="oil-card-media" aria-label="Oil and gas component slideshow">
+    <img class="active" src="oil_gas_images/6.jpg" alt="Precision oil and gas flange component">
+    <img src="oil_gas_images/8.jpg" alt="Oil and gas machined cylindrical component">
+    <img src="oil_gas_images/12.jpg" alt="Precision oil and gas threaded fitting">
+   </div>
+   <div class="oil-card-content"><div class="industry-icon" aria-hidden="true">OG</div><h2>Oil and gas</h2><p>Machined parts in alloy steel and specialty materials.</p><a class="learn" href="#oil-gas-detail">Learn more <span>→</span></a></div>
+  </article>
+ </div>
+ <article class="industry-detail reveal" id="aerospace-detail">
+  <div class="industry-detail-copy">
+   <span class="kicker">Our service</span>
+   <h2>AEROSPACE</h2>
+   <p>The aerospace industry is a highly advanced and dynamic sector that involves the design, development, and manufacture of aircraft and spacecraft. Jaraa Global Engineering is a leading player in this industry that specializes in the production of precision CNC-machined components. The company has a strong commitment to delivering high-quality products in a timely and efficient manner to meet the demands of its customers.</p>
+   <p>Jaraa Global Engineering relies on a robust statistical process control system to monitor and manage quality in real time. This approach ensures that the company's products consistently meet the stringent standards required by the aerospace sector. With a focus on achieving micron precision, Jaraa Global Engineering is well-equipped to cater to the increasing demand for components that require unparalleled accuracy.</p>
+   <p>Jaraa prides itself on offering reliable, flexible, and precise solutions with a commitment to delivering results down to the last micron. Jaraa Global Engineering's dedication to precision and quality has earned it a position as a trusted partner in the aerospace industry, where precision is not just a requirement but a fundamental necessity. As the aerospace sector evolves, Jaraa Global Engineering continues to contribute to the advancement of technology and the reliability of aerospace systems through its unwavering commitment to excellence.</p>
+   <div class="detail-highlight"><span><b>SPC</b>Real-time control</span><span><b>Micron</b>Precision focus</span></div>
+  </div>
+  <div class="aero-gallery" aria-label="Aerospace precision component gallery">
+   <figure><img src="aero_images/13.jpg" alt="Precision aerospace machined assembly"></figure>
+   <figure><img src="aero_images/27.jpg" alt="Precision aerospace threaded component"></figure>
+   <figure><img src="aero_images/37.jpg" alt="CNC machined aerospace fitting"></figure>
+   <figure><img src="aero_images/40.jpg" alt="Precision aerospace component"></figure>
+   <figure><img src="aero_images/41.jpg" alt="Machined aerospace cylindrical part"></figure>
+   <figure><img src="aero_images/46.png" alt="Aerospace precision bushing"></figure>
+  </div>
+ </article>
+  <article class="industry-detail reveal" id="railways-detail">
+   <div class="industry-detail-copy">
+    <span class="kicker">We collaborate with</span>
+    <h2>RAILWAYS</h2>
+    <p>Jaraa Global Engineering is a highly specialized company operating in the railway industry, with a primary focus on the production of high-precision CNC-machined auto components. Our cutting-edge technology and advanced manufacturing processes ensure that our products meet the highest level of precision and accuracy with a tolerance of a few microns, making us a leader in the industry.</p>
+    <p>To maintain its position, Jaraa Global Engineering has implemented statistical process control measures. This approach is critical for meeting the increasing demand for components with micron-level accuracy in the railway sector.</p>
+    <p>The company's commitment to quality is evident in every aspect of its operations, from its highly trained and skilled workforce to its state-of-the-art machinery. Our employees are trained to prioritize quality and efficiency in every step of the production process. We also conduct regular quality checks to ensure that our products meet the highest standards and are of the highest quality. Jaraa Global Engineering's customer-centric approach has helped us earn an excellent reputation in the industry. Our dependable, adaptable, and precise solutions conform to the last micron, making us a valuable asset for meeting the ever-changing demands of the industry.</p>
+    <div class="detail-highlight"><span><b>Few microns</b>Tight tolerances</span><span><b>SPC</b>Controlled quality</span></div>
+   </div>
+   <div class="aero-gallery" aria-label="Railway precision manufacturing highlights">
+    <figure><img src="Railways_images/47.png" alt="Railway precision assembly component"></figure>
+    <figure><img src="Railways_images/48.png" alt="Railway structural precision component"></figure>
+    <figure><img src="Railways_images/49.png" alt="Railway machined assembly set"></figure>
+   </div>
+  </article>
+ <article class="industry-detail reveal" id="automobile-ev-detail">
+  <div class="industry-detail-copy">
+   <span class="kicker">We collaborate with</span>
+   <h2>AUTOMOBILE &amp; EV</h2>
+   <p>Jaraa Global Engineering is a dedicated player in the automobile and electric vehicle (EV) sectors, specializing in the manufacturing of high-quality precision CNC-machined auto components. Committed to delivering products with precision, timeliness, and quantity assurance, Jaraa Global Engineering stands out for its unwavering commitment to customer satisfaction.</p>
+   <p>At the core of our ethos is a belief in instilling a culture of quality consciousness among employees, fostering an environment where continuous improvement is the norm. This commitment is reflected in our state-of-the-art processes and adherence to statistical process control, ensuring that quality is measured and controlled in real-time. In response to the burgeoning demand for micron precision in the industry, Jaraa Global Engineering employs cutting-edge technology and innovative solutions. The company's focus on reliability, flexibility, and accuracy sets us apart, allowing us to provide dependable solutions to the last micron.</p>
+   <p>With a keen understanding of the dynamic landscape of the automobile and EV sectors, Jaraa Global Engineering emerges as a trusted partner, consistently delivering precision-engineered components that meet and exceed evolving industry standards. Our dedication to quality, coupled with a commitment to continuous improvement, positions us as a reliable and forward-thinking player in the competitive realm of auto component manufacturing.</p>
+   <div class="detail-highlight"><span><b>IATF 16949</b>Quality system</span><span><b>EV</b>Precision components</span></div>
+  </div>
+  <div class="ev-gallery" aria-label="Automobile and EV component gallery">
+   <figure><img src="Automobile_images/1.jpg" alt="Aluminum automobile and EV heat sink"></figure>
+   <figure><img src="Automobile_images/10.jpg" alt="Automotive precision housing"></figure>
+   <figure><img src="Automobile_images/25.jpg" alt="EV machined component"></figure>
+   <figure><img src="Automobile_images/24.jpg" alt="Automobile forged bracket"></figure>
+   <figure><img src="Automobile_images/2.jpg" alt="EV cooling assembly"></figure>
+   <figure><img src="Automobile_images/26.jpg" alt="Precision casting component"></figure>
+   <figure><img src="Automobile_images/3.jpg" alt="Automobile machined rail"></figure>
+   <figure><img src="Automobile_images/29.jpg" alt="Automotive gearbox cover"></figure>
+   <figure><img src="Automobile_images/30.jpg" alt="EV linkage component"></figure>
+   <figure><img src="Automobile_images/32.jpg" alt="Machined EV component"></figure>
+   <figure><img src="Automobile_images/33.jpg" alt="Precision machined block"></figure>
+   <figure><img src="Automobile_images/39.jpg" alt="Automobile machined bracket"></figure>
+   <figure><img src="Automobile_images/4.jpg" alt="Automotive fabricated tray"></figure>
+   <figure><img src="Automobile_images/9.jpg" alt="EV motor component"></figure>
+  </div>
+ </article>
+ <article class="industry-detail reveal" id="general-engineering-detail">
+  <div class="industry-detail-copy">
+   <span class="kicker">We collaborate with</span>
+   <h2>GENERAL ENGINEERING</h2>
+   <p>Jaraa Global Engineering is a company that operates in the general engineering sector and specializes in producing precision CNC-machined auto components. The company emphasizes precision in its manufacturing process by utilizing advanced CNC machining technology to produce components with micron-level accuracy.</p>
+   <p>Jaraa Global Engineering places a strong emphasis on timely and efficient production to ensure that products are produced on time and in the required quantities. The company invests in training and development to ensure that its workforce is aligned with its commitment to delivering top-notch quality. To maintain and enhance product quality, Jaraa Global Engineering employs statistical process control (SPC) as a key strategy. The company seeks ways to enhance its manufacturing processes, adopt cutting-edge technologies, and implement best practices. Jaraa Global Engineering is equipped to handle the increasing demand for micron precision, thanks to its robust manufacturing processes and commitment to staying ahead of industry trends.</p>
+   <p>Clients can depend on the company's capabilities to adapt to varying production requirements while maintaining the highest standards of accuracy. In summary, Jaraa Global Engineering is a reliable company in the general engineering sector, where its commitment to precision, timeliness, quality consciousness, continuous improvement, and innovative technologies positions it as a trusted partner in the production of CNC-machined auto components.</p>
+   <div class="detail-highlight"><span><b>CNC</b>Micron accuracy</span><span><b>SPC</b>Controlled quality</span></div>
+  </div>
+  <div class="ev-gallery" aria-label="General engineering component gallery">
+   <figure><img src="General Engineering_Images/14.jpg" alt="Precision general engineering fixture"></figure>
+   <figure><img src="General Engineering_Images/18.jpg" alt="CNC machined general engineering valve body"></figure>
+   <figure><img src="General Engineering_Images/34.jpg" alt="Precision machined general engineering spindle"></figure>
+   <figure><img src="General Engineering_Images/35.jpg" alt="General engineering cutting component"></figure>
+   <figure><img src="General Engineering_Images/36.jpg" alt="Precision cylindrical general engineering part"></figure>
+   <figure><img src="General Engineering_Images/7.jpg" alt="General engineering clamp assembly"></figure>
+  </div>
+ </article>
+ <article class="industry-detail reveal" id="oil-gas-detail">
+  <div class="industry-detail-copy">
+   <span class="kicker">We collaborate with</span>
+   <h2>OIL &amp; GAS</h2>
+   <p>Jaraa Global Engineering stands as a dedicated player in the oil and gas sector, specializing in the manufacturing of precision CNC-machined auto components. Committed to delivering products at the right time and quantity, the company places a strong emphasis on quality, embodying a philosophy that fosters a culture of precision and continual improvement among its employees.</p>
+   <p>At the core of Jaraa Global Engineering's commitment to excellence is the implementation of robust statistical process control measures. These measures play a crucial role in real-time quality management, ensuring that every component meets the stringent demands for micron precision. The company's dedication to maintaining superior quality aligns seamlessly with the ever-increasing demands of the industry.</p>
+   <p>In an industry where precision is paramount, Jaraa Global Engineering emerges as a trustworthy partner, equipped to meet the challenges of the oil and gas sector. Our focus on continual improvement and real-time quality control positions us as a reliable choice for those seeking precision CNC-machined components.</p>
+   <div class="detail-highlight"><span><b>SPC</b>Real-time quality</span><span><b>Micron</b>Precision control</span></div>
+  </div>
+  <div class="ev-gallery" aria-label="Oil and gas component gallery">
+   <figure><img src="oil_gas_images/6.jpg" alt="Precision oil and gas flange component"></figure>
+   <figure><img src="oil_gas_images/8.jpg" alt="Oil and gas machined cylindrical component"></figure>
+   <figure><img src="oil_gas_images/12.jpg" alt="Precision oil and gas threaded fitting"></figure>
+  </div>
+ </article>
+ <article class="industry-detail reveal" id="medical-detail">
+   <div class="industry-detail-copy">
+    <span class="kicker">We collaborate with</span>
+    <h2>MEDICAL</h2>
+    <p>Jaraa Global Engineering is a dedicated player in the medical and pharmaceutical sectors, steadfast in its commitment to producing top-notch precision CNC-machined auto components with precision timing and quantity. With a firm belief in instilling a culture of quality consciousness among its workforce, the company places a strong emphasis on continual improvement to consistently meet and exceed customer expectations.</p>
+    <p>Employing advanced statistical process control measures, Jaraa Global Engineering ensures real-time monitoring and control of quality, catering to the growing demand for micron precision in the medical and pharmaceutical industries. By leveraging cutting-edge technology and a robust quality management system, the company delivers reliable, flexible, and accurate solutions, ensuring precision down to the last micron.</p>
+    <p>Jaraa Global Engineering stands as a reliable partner in the medical and pharmaceutical sectors, providing not just products but a commitment to excellence. With a focus on meeting the intricate requirements of the industry, the company aligns its production processes to the highest standards, contributing to the advancement and success of its clients in the medical and pharmaceutical fields.</p>
+    <div class="detail-highlight"><span><b>SPC</b>Real-time control</span><span><b>Micron</b>Precision parts</span></div>
+   </div>
+   <div class="ev-gallery" aria-label="Medical component gallery">
+    <figure><img src="Medical_images/21.jpg" alt="Precision medical machined bracket"></figure>
+    <figure><img src="Medical_images/28.jpg" alt="Medical precision sprocket"></figure>
+    <figure><img src="Medical_images/43.png" alt="Medical square flange component"></figure>
+    <figure><img src="Medical_images/44.png" alt="Medical precision machining plate"></figure>
+    <figure><img src="Medical_images/45.png" alt="Medical CNC tooling plate"></figure>
+    <figure><img src="Medical_images/5.jpg" alt="Medical precision housing"></figure>
+   </div>
+ </article>
+ <div class="cta reveal"><div><h2>Have a project in mind?</h2><p>Discuss your application, material and manufacturing requirements with our team.</p></div><a href="index.html#contact">Request a quote →</a></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© <span id="year"></span> JARAA Global Engineering</span><a href="index.html">Return to company website</a></div></footer>
+<script>
+document.querySelector('#year').textContent=new Date().getFullYear();
+const cards=document.querySelectorAll('.industry-card');
+cards.forEach(card=>{
+ card.addEventListener('mousemove',e=>{
+  if(matchMedia('(hover:none)').matches)return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`translateY(-10px) perspective(900px) rotateY(${x*7}deg) rotateX(${y*-7}deg)`;
+ });
+ card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+const aeroSlides=document.querySelectorAll('.aero-card-media img');
+let aeroSlideIndex=0;
+if(aeroSlides.length){
+ setInterval(()=>{
+  aeroSlides[aeroSlideIndex].classList.remove('active');
+  aeroSlideIndex=(aeroSlideIndex+1)%aeroSlides.length;
+  aeroSlides[aeroSlideIndex].classList.add('active');
+ },2800);
+}
+const evSlides=document.querySelectorAll('.ev-card-media img');
+let evSlideIndex=0;
+if(evSlides.length){
+ setInterval(()=>{
+  evSlides[evSlideIndex].classList.remove('active');
+  evSlideIndex=(evSlideIndex+1)%evSlides.length;
+  evSlides[evSlideIndex].classList.add('active');
+ },2800);
+}
+const generalSlides=document.querySelectorAll('.general-card-media img');
+let generalSlideIndex=0;
+if(generalSlides.length){
+ setInterval(()=>{
+  generalSlides[generalSlideIndex].classList.remove('active');
+  generalSlideIndex=(generalSlideIndex+1)%generalSlides.length;
+  generalSlides[generalSlideIndex].classList.add('active');
+ },2800);
+}
+const medicalSlides=document.querySelectorAll('.medical-card-media img');
+let medicalSlideIndex=0;
+if(medicalSlides.length){
+ setInterval(()=>{
+  medicalSlides[medicalSlideIndex].classList.remove('active');
+  medicalSlideIndex=(medicalSlideIndex+1)%medicalSlides.length;
+  medicalSlides[medicalSlideIndex].classList.add('active');
+ },2800);
+}
+const railwaysSlides=document.querySelectorAll('.railways-card-media img');
+let railwaysSlideIndex=0;
+if(railwaysSlides.length){
+ setInterval(()=>{
+  railwaysSlides[railwaysSlideIndex].classList.remove('active');
+  railwaysSlideIndex=(railwaysSlideIndex+1)%railwaysSlides.length;
+  railwaysSlides[railwaysSlideIndex].classList.add('active');
+ },2800);
+}
+const oilSlides=document.querySelectorAll('.oil-card-media img');
+let oilSlideIndex=0;
+if(oilSlides.length){
+ setInterval(()=>{
+  oilSlides[oilSlideIndex].classList.remove('active');
+  oilSlideIndex=(oilSlideIndex+1)%oilSlides.length;
+  oilSlides[oilSlideIndex].classList.add('active');
+ },2800);
+}
+const detailLinks=document.querySelectorAll('.industry-card .learn');
+detailLinks.forEach(link=>{
+ link.setAttribute('aria-expanded','false');
+ link.addEventListener('click',e=>{
+  e.preventDefault();
+  const detail=document.querySelector(link.hash);
+  if(!detail)return;
+  const shouldOpen=!detail.classList.contains('open');
+  detailLinks.forEach(other=>{
+   const otherDetail=document.querySelector(other.hash);
+   if(otherDetail&&otherDetail!==detail)otherDetail.classList.remove('open');
+   other.setAttribute('aria-expanded','false');
+   if(otherDetail&&otherDetail!==detail)other.innerHTML='Learn more <span>→</span>';
+  });
+  detail.classList.toggle('open',shouldOpen);
+  link.setAttribute('aria-expanded',String(shouldOpen));
+  link.innerHTML=shouldOpen?'Show less <span>↑</span>':'Learn more <span>→</span>';
+  if(shouldOpen){
+   setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),180);
+  }
+ });
+});
+if(location.hash){
+ const matchingLink=[...detailLinks].find(link=>link.hash===location.hash);
+ if(matchingLink){
+  const detail=document.querySelector(location.hash);
+  if(detail){
+   detail.classList.add('open');
+   matchingLink.setAttribute('aria-expanded','true');
+   matchingLink.innerHTML='Show less <span>↑</span>';
+   setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),250);
+  }
+ }
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach((element,index)=>{element.style.transitionDelay=(index%3)*90+'ms';observer.observe(element)});
+</script>
+</body>
+</html>

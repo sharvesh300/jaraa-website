@@ -34,10 +34,11 @@ function default_site_content(): array
             'date' => '2024-01-04',
             'excerpt' => 'Explore steel casting fundamentals, mold making, CNC machining, quality assurance, sustainability, and applications.',
             'body' => "Introduction\nEmbark on a journey through the intricate world of steel metal casting, exploring the fundamental aspects, advanced techniques, and diverse applications that make this manufacturing process an indispensable player in the production of high-quality metal components.\n\n2. The Art of Mold Making: Patterns, Cores, and Molding Techniques\nExplore the intricacies of mold making in steel casting, covering the various patterns, cores, and molding techniques employed in the process. Precision in mold design is essential for dimensional accuracy and directly affects the quality of the final product.\n\n3. From Furnace to Foundry: The Steel Casting Process Unveiled\nFollow the step-by-step steel casting process, from melting the metal in the furnace to pouring and solidifying it in the foundry. Critical parameters such as temperature, pouring rate, cooling control, and alloy composition influence casting quality and efficiency.\n\n4. Precision in Practice: CNC Machining in Steel Casting\nCNC machining refines and enhances cast steel components. Computer numerical control is used to achieve tight tolerances, intricate geometries, consistent finishes, and the dimensional accuracy required by demanding applications.\n\n5. Quality Assurance in Steel Casting: Inspections and Testing\nReliable steel cast products require rigorous quality control. Non-destructive testing, visual inspection, dimensional checks, and material verification help confirm product integrity before components enter service.\n\n6. The Green Revolution: Sustainable Practices in Steel Metal Casting\nSustainability is increasingly important in steel casting. Recycling programs, responsible material sourcing, process optimization, and energy-efficient furnace technologies can reduce waste and lower the environmental footprint of casting operations.\n\n7. Innovation Spotlight: 3D Printing and Steel Metal Casting\nAdditive manufacturing is influencing pattern production, rapid prototyping, and complex mold design. 3D printing can shorten development time and improve design flexibility, while traditional casting expertise remains essential for scalable, repeatable production.\n\n8. Applications Across Industries: The Versatility of Steel Metal Casting\nSteel casting supports automotive, aerospace, construction, energy, rail, medical, and general engineering applications. Its strength, durability, and design flexibility make it suitable for structural components, machinery, housings, and specialized assemblies.\n\nConclusion\nSteel metal casting remains a cornerstone of metal manufacturing. Its continued evolution combines traditional foundry knowledge with CNC machining, digital tooling, testing technology, and more sustainable production practices.",
-            'image' => 'assets/img/photos/shop-floor.webp',
+            'image' => 'https://www.jaraaglobal.com/assets/img/banner/blog/blog-details/mastering-the-craft.jpg',
             'published' => true,
         ]],
         'jobs' => [],
+        'enquiries' => [],
     ];
 }
 
@@ -52,6 +53,11 @@ function read_site_content(): array
     $content = json_decode($raw, true);
     if (!is_array($content) || !isset($content['settings'], $content['gallery'], $content['posts'], $content['jobs'])) {
         throw new RuntimeException('Local content storage is invalid JSON or has an unsupported structure.');
+    }
+    if (!isset($content['enquiries'])) {
+        $content['enquiries'] = [];
+    } elseif (!is_array($content['enquiries'])) {
+        throw new RuntimeException('Local enquiry storage is invalid.');
     }
     return $content;
 }

@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /admin/
-Disallow: /storage/
-Disallow: /partials/
-
-Sitemap: https://www.jaraaglobal.com/sitemap.php
