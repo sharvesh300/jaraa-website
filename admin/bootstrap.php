@@ -173,6 +173,44 @@ function save_uploaded_image(string $field = 'image'): ?string
     return 'uploads/' . $filename;
 }
 
+function save_uploaded_images(string $field = 'image'): array
+{
+    if (!isset($_FILES[$field]) || !is_array($_FILES[$field]['name'])) {
+        $image = save_uploaded_image($field);
+        return $image === null ? [] : [$image];
+    }
+
+    $files = $_FILES[$field];
+    $saved = [];
+    $count = count($files['name']);
+    for ($index = 0; $index < $count; $index++) {
+        if ((int)$files['error'][$index] === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        if ((int)$files['error'][$index] !== UPLOAD_ERR_OK || !is_uploaded_file($files['tmp_name'][$index])) {
+            admin_json_response(['error' => 'One of the image uploads did not complete successfully.'], 422);
+        }
+        if ((int)$files['size'][$index] > 8 * 1024 * 1024) {
+            admin_json_response(['error' => 'Images must be 8 MB or smaller.'], 422);
+        }
+
+        $imageInfo = getimagesize($files['tmp_name'][$index]);
+        $mime = is_array($imageInfo) ? ($imageInfo['mime'] ?? '') : '';
+        $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+        if (!isset($extensions[$mime])) {
+            admin_json_response(['error' => 'Upload valid JPG, PNG, WEBP, or GIF images.'], 422);
+        }
+
+        $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+        $destination = JARAA_UPLOADS . '/' . $filename;
+        if (!move_uploaded_file($files['tmp_name'][$index], $destination)) {
+            admin_json_response(['error' => 'The server could not save one of the uploaded images.'], 500);
+        }
+        $saved[] = 'uploads/' . $filename;
+    }
+    return $saved;
+}
+
 function delete_local_upload(?string $path): void
 {
     if (!is_string($path) || !preg_match('~^uploads/[a-f0-9]{32}\.(jpg|png|webp|gif)$~', $path)) {

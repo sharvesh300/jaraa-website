@@ -7,29 +7,29 @@
     },
     "gallery": [
         {
-            "id": "98d6ad7e1d7c920226e3eafe",
-            "title": "Machine shop floor",
-            "image": "gallery_images/machine-shop-aisle.jpg"
+            "id": "933e8556b934b509d90b3a51",
+            "title": "",
+            "image": "uploads/1e2e5b3caf4c831328b246a07edef5ab.jpg"
         },
         {
-            "id": "7e15a498ce1e1a7c468e530b",
-            "title": "VMC machining line",
-            "image": "gallery_images/vmc-machining-line.jpg"
+            "id": "eca4d47b884bafc946dbe2b7",
+            "title": "",
+            "image": "uploads/7ef37f6fca3294adfb6bd9ae85139b49.jpg"
         },
         {
-            "id": "3c7b3f7ab1f58baef87980b8",
-            "title": "CNC and VMC machines in operation",
-            "image": "gallery_images/cnc-vmc-shop-floor.jpg"
+            "id": "c77c1a5fefc255341fb43cda",
+            "title": "",
+            "image": "uploads/702148d537e7fcd943e75e70ba18638e.jpg"
         },
         {
-            "id": "0fb9dd7835fcb0e85c90c8eb",
-            "title": "Factory building and backup generator",
-            "image": "gallery_images/factory-exterior-generator.jpg"
+            "id": "607b93b55a19a7562a6b0114",
+            "title": "",
+            "image": "uploads/581256fe06ede8684a2afd5c9795f650.jpg"
         },
         {
-            "id": "7114252c7ae9b027f6c8d74e",
-            "title": "Factory exterior at night",
-            "image": "gallery_images/factory-exterior-night.jpg"
+            "id": "440a1b7910fb75d1052419ec",
+            "title": "",
+            "image": "uploads/a3495be07c730978f0cd1ea8a66a1e85.jpg"
         }
     ],
     "posts": [

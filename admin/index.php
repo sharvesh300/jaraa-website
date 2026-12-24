@@ -100,7 +100,7 @@ admin_session();
    </section>
 
    <section class="panel card" id="tab-gallery"><h2>Project gallery</h2><p class="panel-intro">Showcase your work. JPG, PNG, WEBP, and GIF images up to 8 MB.</p>
-    <form id="galleryForm"><div class="fields"><div class="field"><label for="galleryTitle">Photo caption</label><input id="galleryTitle" name="title" maxlength="120" placeholder="e.g. Precision-machined component"></div><div class="field"><label for="galleryImage">Choose image</label><input id="galleryImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><img class="upload-preview" id="galleryUploadPreview" alt="Selected gallery image preview"></div></div><div class="form-actions"><button class="button" type="submit">Upload gallery photo</button></div></form>
+    <form id="galleryForm"><div class="fields"><div class="field"><label for="galleryTitle">Photo caption <small>(optional)</small></label><input id="galleryTitle" name="title" maxlength="120" placeholder="e.g. Precision-machined component"></div><div class="field"><label for="galleryImage">Choose images</label><input id="galleryImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required><p class="helper">Select one or more JPG, PNG, WEBP, or GIF images · up to 8 MB each</p><img class="upload-preview" id="galleryUploadPreview" alt="Selected gallery image preview"></div></div><div class="form-actions"><button class="button" type="submit">Upload gallery photos</button></div></form>
     <div class="toolbar"><input id="gallerySearch" type="search" placeholder="Search photo captions…" aria-label="Search gallery"></div><div id="galleryItems" class="items"></div>
    </section>
 
@@ -166,7 +166,13 @@ admin_session();
    Object.entries(values).forEach(([key, value]) => { if (key !== 'image') body.append(key, value); });
    body.append('action', action);
    body.append('csrf', csrf);
-   body.append('image', file);
+   if (file instanceof FileList) {
+    [...file].forEach(selectedFile => body.append('image[]', selectedFile));
+   } else if (Array.isArray(file)) {
+    file.forEach(selectedFile => body.append('image[]', selectedFile));
+   } else {
+    body.append('image', file);
+   }
   } else {
    headers['Content-Type'] = 'application/json';
    body = JSON.stringify({ action, csrf, ...values });
@@ -297,9 +303,9 @@ admin_session();
   gallery.replaceChildren();
   galleryData.forEach(image => {
    const card = element('article', undefined, 'item');
-   card.dataset.search = (image.title || 'JARAA project').toLowerCase();
+   card.dataset.search = (image.title || 'no caption').toLowerCase();
    const img = document.createElement('img'); img.src = '../' + image.image; img.alt = image.title || 'Gallery image'; img.loading = 'lazy'; card.append(img);
-   const copy = element('div', undefined, 'item-copy'); copy.append(element('strong', image.title || 'JARAA project'));
+   const copy = element('div', undefined, 'item-copy'); copy.append(element('strong', image.title || 'No caption'));
    addDeleteButton(copy, 'Delete', 'delete_gallery', image.id);
    card.append(copy); gallery.append(card);
   });
@@ -444,10 +450,13 @@ admin_session();
  });
  $('#galleryForm').addEventListener('submit', async event => {
   event.preventDefault();
+  const galleryForm = event.currentTarget;
+  const fileCount = $('#galleryImage').files.length;
   try {
-   const form = new FormData(event.currentTarget);
-   await request('upload_gallery', { title: form.get('title') }, form.get('image'));
-   event.currentTarget.reset(); $('#galleryUploadPreview').style.display = 'none'; await getContent(); notice('Gallery picture uploaded.');
+   const form = new FormData(galleryForm);
+   const files = $('#galleryImage').files;
+   await request('upload_gallery', { title: form.get('title') }, files);
+   galleryForm.reset(); $('#galleryUploadPreview').style.display = 'none'; await getContent(); notice(fileCount === 1 ? 'Gallery picture uploaded.' : fileCount + ' gallery pictures uploaded.');
   } catch (error) { notice(error.message, true); }
  });
  $('#postForm').addEventListener('submit', async event => {

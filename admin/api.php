@@ -133,18 +133,20 @@ if ($method === 'POST') {
             }
             $content['settings'] = compact('phone', 'email', 'company', 'address');
         } elseif ($action === 'upload_gallery') {
-            $image = save_uploaded_image();
-            if ($image === null) {
-                admin_json_response(['error' => 'Choose an image to upload.'], 422);
+            $images = save_uploaded_images();
+            if (count($images) === 0) {
+                admin_json_response(['error' => 'Choose at least one image to upload.'], 422);
             }
             $title = isset($data['title']) && trim((string)$data['title']) !== ''
                 ? clean_text($data['title'], 120, 'Image caption')
-                : 'JARAA project';
-            $content['gallery'][] = [
-                'id' => bin2hex(random_bytes(12)),
-                'title' => $title,
-                'image' => $image,
-            ];
+                : '';
+            foreach ($images as $image) {
+                $content['gallery'][] = [
+                    'id' => bin2hex(random_bytes(12)),
+                    'title' => $title,
+                    'image' => $image,
+                ];
+            }
         } elseif ($action === 'delete_gallery') {
             $id = clean_text($data['id'] ?? null, 40, 'Image');
             $found = false;
