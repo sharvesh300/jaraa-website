@@ -395,7 +395,7 @@ section{padding:104px 0;position:relative}
 
 <section class="about" id="about"><div class="wrap about-grid">
  <div class="about-visual about-videos reveal">
-  <video id="aboutVideo" src="about_vedios/IMG_5941.MP4" controls playsinline autoplay muted preload="auto" aria-label="JARAA manufacturing video"></video>
+  <video id="aboutVideo" src="about_vedios/IMG_5941.MP4" poster="about_vedios/IMG_5941.jpg" controls playsinline autoplay muted preload="auto" aria-label="JARAA manufacturing video"></video>
  </div>
  <div class="about-copy reveal"><div class="kicker">About JARAA</div><h2>A precision-focused manufacturing partner</h2>
   <p>Jaraa Global Engineering is known for its precision-focused mindset and attention to detail. We work closely with customers to develop solutions that meet product specifications and schedules.</p>
@@ -807,7 +807,7 @@ const aboutVideoPlaylist=['about_vedios/IMG_5941.MP4','about_vedios/IMG_5942.MP4
 let aboutVideoIndex=0;
 aboutVideo.addEventListener('ended',()=>{
  aboutVideoIndex=(aboutVideoIndex+1)%aboutVideoPlaylist.length;
- aboutVideo.src=aboutVideoPlaylist[aboutVideoIndex];
+ aboutVideo.poster=aboutVideoPlaylist[aboutVideoIndex].replace('.MP4','.jpg');aboutVideo.src=aboutVideoPlaylist[aboutVideoIndex];
  aboutVideo.load();
  aboutVideo.play().catch(error=>console.warn('Unable to autoplay the next About video:',error));
 });
