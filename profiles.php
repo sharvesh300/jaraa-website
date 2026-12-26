@@ -14,7 +14,7 @@
 .hero:after{position:absolute;right:-100px;bottom:-260px;width:580px;height:580px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;content:"";pointer-events:none}
 .topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 28px;border-bottom:1px solid #ffffff20}
 .brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain}.brand strong{display:block;font-size:13px;letter-spacing:.13em}.brand small{display:block;margin-top:3px;color:#a8becb;font-size:9px;font-weight:800;letter-spacing:.15em}
-.top-links{display:flex;align-items:center;gap:12px;color:#d4e2eb;font-size:11px;font-weight:800}.top-links a{position:relative;padding:6px 0}.top-links a:hover{color:#fff}.top-links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}.top-links a:hover:after{width:100%}.top-links .contact-link:after,.top-links .button:after{display:none}.top-links .button.primary{padding:9px 12px!important;color:#fff}
+.top-links{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#d4e2eb;font-size:11px;font-weight:800}.top-links a{position:relative;padding:6px 0}.top-links a:hover{color:#fff}.top-links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}.top-links a:hover:after{width:100%}.top-links .contact-link:after,.top-links .button:after{display:none}.top-links .button.primary{padding:9px 12px!important;color:#fff}
 .hero-copy{position:relative;z-index:1;max-width:760px;padding:58px 0 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffb77f;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 13px #ea7926;content:""}
 h1{margin:15px 0 12px;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.05em}.hero-copy p{max-width:650px;margin:0;color:#bdcdd8;font-size:15px}
 .section{padding:48px 0 76px}.profiles{display:grid;gap:22px}.profile{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 14px 40px #132f4209}
@@ -22,6 +22,7 @@ h1{margin:15px 0 12px;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spa
 .actions{display:flex;flex:0 0 auto;gap:9px;flex-wrap:wrap;justify-content:flex-end}.button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 13px;border:1px solid #dfe7ed;border-radius:8px;color:#315368;font-size:11px;font-weight:850}.button.primary{border-color:var(--orange);background:var(--orange);color:white}.button:hover{filter:brightness(.96)}
 .viewer{border-top:1px solid var(--line);background:#e8eef2}.viewer iframe{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:0;background:#fff}.viewer-fallback{margin:0;padding:12px;text-align:center;color:#506776;font-size:12px}
 .footer{padding:18px 0;background:#07131f;color:#90a5b3;font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a:hover{color:#fff}
+@media(min-width:981px) and (max-width:1200px){.brand>span{display:none}.top-links{gap:10px;font-size:10.5px}}
 @media(max-width:980px){.top-links{display:none}}
 @media(max-width:650px){.hero{padding-bottom:54px}.topbar{padding-bottom:18px}.brand img{width:46px;height:46px}.top-links{gap:13px;font-size:10px}.hero-copy{padding-top:40px}.section{padding:32px 0 52px}.profile-head{align-items:flex-start;flex-direction:column;padding:19px}.actions{justify-content:flex-start}.viewer iframe{height:70vh;min-height:420px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -62,6 +63,6 @@ h1{margin:15px 0 12px;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spa
   </article>
  </div>
 </main>
-<footer class="footer"><div class="wrap"><span>© <?= date('Y') ?> JARAA Global Engineering</span><a href="index.html">Return to company website</a></div></footer>
+<footer class="footer"><div class="wrap"><span>© <?= date('Y') ?> JARAA Global Engineering</span><span>Developer: Madhaiyan · <a href="tel:+919345415893">9345415893</a></span><a href="index.html">Return to company website</a></div></footer>
 </body>
 </html>

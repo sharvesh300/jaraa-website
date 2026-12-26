@@ -21,17 +21,18 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;background:transparent}
 header.scrolled{background:rgba(7,19,31,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--glassb)}
-.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:.35s}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:.35s}
 header.scrolled .nav{height:68px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em;color:#fff}
 .brand img{height:68px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(234,121,38,.35))}
 .brand span{font-size:20px}.brand small{display:block;color:#9fb7c8;font-size:9px;letter-spacing:.26em;font-weight:700;margin-top:-5px}
-nav{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700;color:#d6e6f1;letter-spacing:.05em}
+nav{display:flex;align-items:center;gap:17px;white-space:nowrap;font-size:12px;font-weight:700;color:#d6e6f1;letter-spacing:.05em}
 nav a{position:relative;padding:6px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}nav a:hover{color:#fff}nav a:hover:after,nav a.active:after{width:100%}
 .btn,.nav-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:6px;background:linear-gradient(135deg,var(--orange),#f58d3f);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;box-shadow:0 10px 30px rgba(234,121,38,.4);transition:.3s;overflow:hidden;border:0;cursor:pointer}
 .btn:before,.nav-cta:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:.6s}
 .btn:hover:before,.nav-cta:hover:before{left:150%}.btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(234,121,38,.55)}
-.nav-cta{padding:11px 20px}
+.nav-cta{flex:none;padding:11px 18px;white-space:nowrap}
+@media(min-width:1101px) and (max-width:1300px){.nav{gap:14px}nav{gap:10px;font-size:11px}.nav-cta{padding:10px 14px;font-size:11.5px}}
 .btn.secondary{background:var(--glass);border:1px solid var(--glassb);box-shadow:none;backdrop-filter:blur(8px)}
 .menu{display:none;background:none;border:0;font-size:28px;color:#fff;cursor:pointer}
 
@@ -219,7 +220,7 @@ section{padding:104px 0;position:relative}
 .certificates{display:grid;grid-template-columns:minmax(280px,440px);justify-content:center;gap:24px}
 .certificate-card{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 38px rgba(16,40,60,.08);cursor:pointer;transition:.35s}
 .certificate-card:hover{transform:translateY(-8px);box-shadow:0 24px 55px rgba(16,40,60,.16)}
-.certificate-image{display:grid;place-items:center;height:620px;padding:18px;background:linear-gradient(145deg,#edf4f8,#fff)}
+.certificate-image{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:620px;padding:18px;background:linear-gradient(145deg,#edf4f8,#fff)}
 .certificate-card:nth-child(1) .certificate-image{background:linear-gradient(145deg,#edf7fc,#f9fcfe)}
 .certificate-card img{display:block;width:100%;height:100%;object-fit:contain}
 .certificate-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-top:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink)}
@@ -334,9 +335,11 @@ section{padding:104px 0;position:relative}
 @media(max-width:600px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding-bottom:14px}.footer-about,.footer-grid>.footer-column:last-child,.footer-grid>.footer-column:nth-child(3){grid-column:1/-1}.footer-about{display:flex;align-items:center;gap:11px}.footer-about img{width:50px;flex:0 0 50px;margin:0}.footer-about p{max-width:340px}.footer-column h2{font-size:10px;margin-bottom:7px}.footer-list{gap:5px 8px}.footer-list a,.footer-list li{font-size:10.5px}.footer-grid>.footer-column:nth-child(3) .footer-list{grid-template-columns:repeat(3,max-content);gap:5px 16px}.footer-grid>.footer-column:last-child .footer-contact{grid-template-columns:1fr 1fr;gap:5px 12px}.footer-address{grid-column:1/-1}.footer-bottom .footer-wrap{flex-direction:column;gap:3px}}
 #toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:10px;border-left:4px solid var(--orange);z-index:200;transition:.5s;font-size:14px;max-width:90%}#toast.show{transform:translate(-50%,0)}
 
-@media(max-width:980px){
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(7,19,31,.96);padding:22px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--glassb)}
+@media(max-width:1100px){
+ nav{display:none;gap:20px;position:absolute;top:100%;left:0;right:0;background:rgba(7,19,31,.96);padding:22px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--glassb)}
  header.open nav{display:flex}.menu{display:block}.nav-cta{display:none}
+}
+@media(max-width:980px){
  .about-grid,.contact-grid{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}.process:before{display:none}
  .hero-chips{display:none}.vignette{background:linear-gradient(rgba(7,19,31,.7),rgba(7,19,31,.7))}.stats-row{grid-template-columns:1fr 1fr}.stat:nth-child(2){border:0}
  .machine-details{grid-template-columns:1fr}.machine-details figure{height:320px}
@@ -702,7 +705,7 @@ section{padding:104px 0;position:relative}
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap contact-grid"><div class="reveal"><div class="eyebrow"><i></i>Let's build something</div><h2>Have a component or project in mind?</h2><p>Contact JARAA to discuss machine shop, die casting or fabrication requirements. Share your drawing or project details and request a quotation.</p>
- <div class="contact-details"><div class="detail"><small>Phone</small><strong><a id="contactPhone" href="tel:+917900276002">+91 790-027-6002</a></strong></div><div class="detail"><small>Email</small><strong><a id="contactEmail" href="mailto:prasanna.s@jaraaglobal.in">prasanna.s@jaraaglobal.in</a></strong></div><div class="detail"><small>Location</small><strong><span id="contactCompany">JARAA Global Engineering Private Limited</span><br><span id="contactAddress">Plot No. E 19-J, SIPCOT Industrial Park Phase-II, Expansion-II, Moranapalli Village, Hosur-635109, Tamil Nadu, India.</span></strong></div></div>
+ <div class="contact-details"><div class="detail"><small>Phone</small><strong><a id="contactPhone" href="tel:+919080400661">+91 9080400661</a></strong></div><div class="detail"><small>Email</small><strong><a id="contactEmail" href="mailto:murugesan.p@jaraaglobal.in">murugesan.p@jaraaglobal.in</a></strong></div><div class="detail"><small>Location</small><strong><span id="contactCompany">JARAA Global Engineering Private Limited</span><br><span id="contactAddress">Plot No. E 19-J, SIPCOT Industrial Park Phase-II, Expansion-II, Moranapalli Village, Hosur-635109, Tamil Nadu, India.</span></strong></div></div>
  <div class="map-card"><div class="map-heading"><strong>JARAA location</strong><a id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=JARAA+Global+Engineering+Private+Limited%2C+Plot+No.+E+19-J%2C+SIPCOT+Industrial+Park+Phase-II%2C+Expansion-II%2C+Moranapalli+Village%2C+Hosur%2C+Tamil+Nadu+635109%2C+India" target="_blank" rel="noopener noreferrer">Open JARAA in Google Maps ↗</a></div><iframe id="mapFrame" title="JARAA Global Engineering Private Limited location map" src="https://maps.google.com/maps?q=JARAA+Global+Engineering+Private+Limited,+Plot+No.+E+19-J,+SIPCOT+Industrial+Park+Phase-II,+Expansion-II,+Moranapalli+Village,+Hosur,+Tamil+Nadu+635109,+India&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
  <form class="contact-form reveal" id="form"><h3>Send an enquiry</h3>
  <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" required maxlength="120" placeholder="Enter your name"></div>
@@ -733,8 +736,8 @@ section{padding:104px 0;position:relative}
   <div class="footer-column">
    <h2>Contact Us</h2>
    <div class="footer-contact">
-    <a id="footerPhone" href="tel:+917900276002"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02z"/></svg>+91 790-027-6002</a>
-    <a id="footerEmail" href="mailto:prasanna.s@jaraaglobal.in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2M2 9v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9l-10 6z"/></svg>prasanna.s@jaraaglobal.in</a>
+    <a id="footerPhone" href="tel:+919080400661"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02z"/></svg>+91 9080400661</a>
+    <a id="footerEmail" href="mailto:murugesan.p@jaraaglobal.in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2M2 9v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9l-10 6z"/></svg>murugesan.p@jaraaglobal.in</a>
     <p class="footer-address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v14l10-5 10 5V7zm0 2.2 6 3v10.6l-6-3zm-2 12.6-6 3V8.2l6-3z"/></svg><span id="footerAddress">Plot No. E 19-J, SIPCOT Industrial Park Phase-II, Expansion-II, Moranapalli Village, Hosur-635109, TN, India.</span></p>
    </div>
    <h2 class="social-title">Follow Us</h2>
@@ -744,7 +747,7 @@ section{padding:104px 0;position:relative}
    </div>
   </div>
  </div>
- <div class="footer-bottom"><div class="footer-wrap"><span>© <span id="year"></span> JARAA Global Engineering. All rights reserved.</span><span>Precision · Quality · Reliability</span><a class="footer-admin-link" href="admin/index.php">Admin Login</a></div></div>
+ <div class="footer-bottom"><div class="footer-wrap"><span>© <span id="year"></span> JARAA Global Engineering. All rights reserved.</span><span>Developer: Madhaiyan · <a href="tel:+919345415893">9345415893</a></span><span>Precision · Quality · Reliability</span><a class="footer-admin-link" href="admin/index.php">Admin Login</a></div></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

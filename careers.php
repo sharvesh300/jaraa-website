@@ -4,7 +4,7 @@ require __DIR__ . '/admin/bootstrap.php';
 
 $jobs = [];
 $loadError = '';
-$contactEmail = 'prasanna.s@jaraaglobal.in';
+$contactEmail = 'murugesan.p@jaraaglobal.in';
 try {
     $content = read_site_content();
     $jobs = array_values(array_filter($content['jobs'], static function ($job): bool {
@@ -42,7 +42,7 @@ $jobCount = count($jobs);
 .hero:after{position:absolute;right:-100px;bottom:-260px;width:580px;height:580px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;content:"";pointer-events:none}
 .topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 32px;border-bottom:1px solid #ffffff20}
 .brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain}.brand strong{display:block;font-size:13px;letter-spacing:.13em}.brand small{display:block;margin-top:3px;color:#a8becb;font-size:9px;font-weight:800;letter-spacing:.15em}
-.top-links{display:flex;align-items:center;gap:13px;color:#d4e2eb;font-size:11px;font-weight:800}.top-links a{position:relative;padding:6px 0}.top-links a:hover{color:#fff}.top-links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}.top-links a:hover:after{width:100%}.top-links .contact-link{padding:10px 14px;border:1px solid #ffffff38;border-radius:8px}.top-links .contact-link:after{display:none}.top-links .contact-link:last-child{border:0;background:linear-gradient(135deg,var(--orange),#f58d3f);color:#fff}
+.top-links{display:flex;align-items:center;gap:13px;white-space:nowrap;color:#d4e2eb;font-size:11px;font-weight:800}.top-links a{position:relative;padding:6px 0}.top-links a:hover{color:#fff}.top-links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.3s}.top-links a:hover:after{width:100%}.top-links .contact-link{padding:10px 14px;border:1px solid #ffffff38;border-radius:8px}.top-links .contact-link:after{display:none}.top-links .contact-link:last-child{border:0;background:linear-gradient(135deg,var(--orange),#f58d3f);color:#fff}
 .hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;padding:72px 0 20px}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffb77f;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 13px #ea7926;content:""}
 .hero h1{max-width:680px;margin:17px 0 16px;font-size:clamp(42px,6.1vw,76px);line-height:1.02;letter-spacing:-.055em}.hero h1 span{color:#ffb77f}.hero-copy>p{max-width:590px;margin:0;color:#bdcdd8;font-size:16px}
@@ -61,6 +61,7 @@ $jobCount = count($jobs);
 .why{background:#fff}.value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.value-card{padding:21px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd}.value-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:11px;background:#eaf5fa;color:var(--blue);font-size:17px}.value-card h3{margin:0 0 5px;font-size:15px}.value-card p{margin:0;color:var(--muted);font-size:12px}
 .bottom-cta{padding:38px 0;background:#0a1c2a;color:#fff}.cta-row{display:flex;align-items:center;justify-content:space-between;gap:24px}.cta-row h2{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.2}.cta-row p{margin:5px 0 0;color:#b9c9d4;font-size:12px}.cta-actions{display:flex;gap:10px;flex-shrink:0}.cta-actions a{padding:11px 15px;border:1px solid #ffffff30;border-radius:8px;color:#fff;font-size:11px;font-weight:850}.cta-actions a.primary{border:0;background:var(--orange)}
 .footer{padding:18px 0;background:#07131f;color:#90a5b3;font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:981px) and (max-width:1200px){.brand>span{display:none}.top-links{gap:10px;font-size:10.5px}.top-links .contact-link{padding:9px 10px}}
 @media(max-width:980px){.top-links{display:none}}
 @media(max-width:850px){.hero-content{grid-template-columns:1fr .7fr;gap:15px}.hero-art{min-height:230px}.orbit{width:220px;height:220px}.art-core{width:95px;height:95px}.jobs-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.section-heading p{max-width:600px}}
 @media(max-width:600px){.hero{padding-bottom:60px}.topbar{padding-bottom:18px}.brand img{width:46px;height:46px}.top-links{gap:12px;font-size:10px}.top-links .contact-link{padding:8px}.hero-content{grid-template-columns:1fr;padding-top:44px}.hero-art{display:none}.hero h1{font-size:clamp(40px,12vw,58px)}.hero-copy>p{font-size:14px}.stats{gap:17px}.stat strong{font-size:17px}.stat span{font-size:8px}.section{padding:48px 0}.filters{grid-template-columns:1fr}.clear-button{height:40px}.job-card{padding:18px}.value-grid{grid-template-columns:1fr}.cta-row{align-items:flex-start;flex-direction:column}.cta-actions{flex-wrap:wrap}}
@@ -127,7 +128,7 @@ $jobCount = count($jobs);
 
  <section class="bottom-cta"><div class="wrap cta-row"><div><h2>Don’t see the right role?</h2><p>Tell us what you do and what kind of work you’re looking for.</p></div><div class="cta-actions"><a class="primary" href="mailto:<?= $escape($contactEmail) ?>?subject=Career%20enquiry">Send a career enquiry →</a><a href="index.html#contact">Contact JARAA</a></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>© <?= date('Y') ?> JARAA Global Engineering</span><a href="index.html">Return to company website</a></div></footer>
+<footer class="footer"><div class="wrap"><span>© <?= date('Y') ?> JARAA Global Engineering</span><span>Developer: Madhaiyan · <a href="tel:+919345415893">9345415893</a></span><a href="index.html">Return to company website</a></div></footer>
 <script>
 (() => {
  const search = document.querySelector('#jobSearch');
